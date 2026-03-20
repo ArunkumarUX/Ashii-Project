@@ -1,0 +1,192 @@
+/* ============================================================
+   Ashii Design Tokens — Primitive Colors
+   Source: Ashii.Design-Tokens-1.0 (Figma)
+   Collection: Primitive: Color (112 variables)
+   ============================================================ */
+
+:root {
+
+  /* ----------------------------------------------------------
+     PRIMARY
+     Base black and white anchor values
+  ---------------------------------------------------------- */
+  --color-black:          #000000;
+  --color-black-50:       rgba(0, 0, 0, 0.5);
+  --color-white:          #FFFFFF;
+  --color-white-50:       rgba(255, 255, 255, 0.5);
+
+
+  /* ----------------------------------------------------------
+     BRAND  (Teal)
+     Primary brand teal scale — 100 (lightest) → 900 (darkest)
+  ---------------------------------------------------------- */
+  --color-brand-100:      #9EF5F5;
+  --color-brand-200:      #84DBDB;
+  --color-brand-300:      #6BC2C2;
+  --color-brand-400:      #52A8A8;
+  --color-brand-500:      #388F8F;
+  --color-brand-600:      #1F7676;
+  --color-brand-700:      #055C5C;
+  --color-brand-800:      #004343;
+  --color-brand-900:      #002929;
+
+
+  /* ----------------------------------------------------------
+     WHITE  (Neutral Grey Scale)
+     18-step grey ramp — 100 (lightest) → 950 (darkest)
+  ---------------------------------------------------------- */
+  --color-white-100:      #F3F3F3;
+  --color-white-150:      #E8E8E8;
+  --color-white-200:      #DDDDDD;
+  --color-white-250:      #D1D1D1;
+  --color-white-300:      #C6C6C6;
+  --color-white-350:      #BBBBBB;
+  --color-white-400:      #B0B0B0;
+  --color-white-450:      #A4A4A4;
+  --color-white-500:      #999999;
+  --color-white-550:      #8D8D8D;
+  --color-white-600:      #828282;
+  --color-white-650:      #777777;
+  --color-white-700:      #6B6B6B;
+  --color-white-750:      #606060;
+  --color-white-800:      #555555;
+  --color-white-850:      #4A4A4A;
+  --color-white-900:      #3E3E3E;
+  --color-white-950:      #333333;
+
+
+  /* ----------------------------------------------------------
+     CHARCOAL  (Near-Black Dark Scale)
+     Dark warm-grey to near-black
+  ---------------------------------------------------------- */
+  --color-charcoal-100:   #414042;
+  --color-charcoal-200:   #282729;
+  --color-charcoal-300:   #0E0D0F;
+  --color-charcoal-400:   #000000;
+  --color-charcoal-500:   #000000;
+  --color-charcoal-600:   #000000;
+  --color-charcoal-700:   #000000;
+  --color-charcoal-800:   #000000;
+  --color-charcoal-900:   #000000;
+
+
+  /* ----------------------------------------------------------
+     ICE  (Cool Blue-Grey)
+     Muted teal-blue cool tones
+  ---------------------------------------------------------- */
+  --color-ice-100:        #D9F8FA;
+  --color-ice-200:        #BFDEE0;
+  --color-ice-300:        #A6C5C7;
+  --color-ice-400:        #8CABAD;
+  --color-ice-500:        #739294;
+  --color-ice-600:        #5A797B;
+  --color-ice-700:        #405F61;
+  --color-ice-800:        #274648;
+  --color-ice-900:        #0D2C2E;
+
+
+  /* ----------------------------------------------------------
+     CORAL  (Red-Orange)
+     Vivid red-coral scale
+  ---------------------------------------------------------- */
+  --color-coral-100:      #FF2900;
+  --color-coral-200:      #E51000;
+  --color-coral-300:      #CC0000;
+  --color-coral-400:      #B20000;
+  --color-coral-500:      #990000;
+  --color-coral-600:      #800000;
+  --color-coral-700:      #660000;
+  --color-coral-800:      #4D0000;
+  --color-coral-900:      #330000;
+
+
+  /* ----------------------------------------------------------
+     SAND  (Warm Earth / Brown)
+     Warm sandy brown tones
+  ---------------------------------------------------------- */
+  --color-sand-100:       #E4B48B;
+  --color-sand-200:       #CA9A72;
+  --color-sand-300:       #B18158;
+  --color-sand-400:       #97683F;
+  --color-sand-500:       #7E4E25;
+  --color-sand-600:       #65350C;
+  --color-sand-700:       #4B1B00;
+  --color-sand-800:       #320200;
+  --color-sand-900:       #1A0100;
+
+
+  /* ----------------------------------------------------------
+     THISTLE  (Muted Purple)
+     Soft lavender-purple scale
+  ---------------------------------------------------------- */
+  --color-thistle-100:    #CEB7E2;
+  --color-thistle-200:    #B49DC8;
+  --color-thistle-300:    #9B84AE;
+  --color-thistle-400:    #816B95;
+  --color-thistle-500:    #68517C;
+  --color-thistle-600:    #4F3863;
+  --color-thistle-700:    #351E49;
+  --color-thistle-800:    #351E49;
+  --color-thistle-900:    #351E49;
+
+
+  /* ----------------------------------------------------------
+     GRAPE  (Deep Purple)
+     Rich deep purple scale
+  ---------------------------------------------------------- */
+  --color-grape-100:      #622A7C;
+  --color-grape-200:      #622A7C;
+  --color-grape-300:      #2F0049;
+  --color-grape-400:      #2F0049;
+  --color-grape-500:      #000016;
+  --color-grape-600:      #000000;
+  --color-grape-700:      #000000;
+  --color-grape-800:      #000000;
+  --color-grape-900:      #000000;
+
+
+  /* ----------------------------------------------------------
+     MINT  (Soft Green)
+     Fresh soft green scale
+  ---------------------------------------------------------- */
+  --color-mint-100:       #B3DFD7;
+  --color-mint-200:       #99C5BD;
+  --color-mint-300:       #80ACA4;
+  --color-mint-400:       #67928A;
+  --color-mint-500:       #4D7971;
+  --color-mint-600:       #346058;
+  --color-mint-700:       #1A463E;
+  --color-mint-800:       #012D25;
+  --color-mint-900:       #001820;
+
+
+  /* ----------------------------------------------------------
+     PINE  (Deep Forest Green)
+     Dark forest green scale
+  ---------------------------------------------------------- */
+  --color-pine-100:       #006F5D;
+  --color-pine-200:       #005644;
+  --color-pine-300:       #003C2A;
+  --color-pine-400:       #002311;
+  --color-pine-500:       #000900;
+  --color-pine-600:       #000000;
+  --color-pine-700:       #000000;
+  --color-pine-800:       #000000;
+  --color-pine-900:       #000000;
+
+
+  /* ----------------------------------------------------------
+     PEACH  (Warm Pink-Rose)
+     Soft peachy rose scale
+  ---------------------------------------------------------- */
+  --color-peach-100:      #FAB4B7;
+  --color-peach-200:      #FAB4B7;
+  --color-peach-300:      #C78184;
+  --color-peach-400:      #AD686B;
+  --color-peach-500:      #944E51;
+  --color-peach-600:      #7B3538;
+  --color-peach-700:      #611B1E;
+  --color-peach-800:      #480205;
+  --color-peach-900:      #2A0003;
+
+}

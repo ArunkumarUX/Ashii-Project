@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ashii — Financial clarity for UAE residents</title>
+  <meta name="description" content="Ashii connects your UAE bank accounts, compares every financial product, and tells you exactly where your money should go — in seconds." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400;1,9..144,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─────────────────────────────────────────
+       DESIGN TOKENS
+    ───────────────────────────────────────── */
+    :root {
+      /* Core brand */
+      --coral:       #FF5C3A;
+      --coral-2:     #FF8066;
+      --coral-deep:  #C93A1A;
+      --coral-mist:  rgba(255,92,58,0.08);
+      --aqua:        #2BAEA0;
+      --aqua-2:      #4ECBBF;
+      --aqua-deep:   #1A8074;
+      --aqua-mist:   rgba(43,174,160,0.08);
+
+      /* Accents */
+      --sand:    #E8D5A8;
+      --peach:   #F5B8A0;
+      --mint:    #9ED4C4;
+      --grape:   #7050B8;
+
+      /* Surfaces */
+      --page:     #F8F7F4;
+      --surface:  #FFFFFF;
+      --ink:      #181818;
+      --ink-70:   rgba(24,24,24,0.70);
+      --ink-40:   rgba(24,24,24,0.40);
+      --ink-12:   rgba(24,24,24,0.12);
+      --ink-06:   rgba(24,24,24,0.06);
+      --ink-20:   rgba(24,24,24,0.20);
+
+      /* Type */
+      --display: 'Fraunces', Georgia, serif;
+      --body:    'Inter', system-ui, sans-serif;
+
+      /* Fibonacci spacing */
+      --f1:3px; --f2:5px; --f3:8px; --f4:13px; --f5:21px;
+      --f6:34px; --f7:55px; --f8:89px; --f9:144px; --f10:233px;
+
+      /* Type scale */
+      --size-xs:   0.625rem;
+      --size-sm:   0.8125rem;
+      --size-base: 1rem;
+      --size-md:   1.375rem;
+      --size-lg:   2.25rem;
+      --size-xl:   3.625rem;
+      --size-2xl:  5.875rem;
+      --size-3xl:  9.5rem;
+
+      --r3:8px; --r4:13px; --r5:21px; --r6:34px; --pill:9999px;
+      --ease: cubic-bezier(.16,1,.3,1);
+    }
+
+    /* ─────────────────────────────────────────
+       RESET & BASE
+    ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; -webkit-font-smoothing: antialiased; }
+    body { font-family: var(--body); background: var(--page); color: var(--ink); overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: var(--body); border: none; }
+    input { font-family: var(--body); }
+    img { display: block; max-width: 100%; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 var(--f6);
+    }
+
+    /* ─────────────────────────────────────────
+       ANIMATIONS
+    ───────────────────────────────────────── */
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(-2deg); }
+      50%      { transform: translateY(-14px) rotate(-2deg); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%     { opacity:.4; transform:scale(0.7); }
+    }
+    @keyframes blink {
+      0%,80%,100% { opacity:0; }
+      40%         { opacity:1; }
+    }
+    @keyframes heroFadeIn {
+      from { opacity:0; transform:translateY(40px); filter:blur(6px); }
+      to   { opacity:1; transform:none; filter:blur(0); }
+    }
+    @keyframes revealUp {
+      from { opacity:0; transform:translateY(28px); filter:blur(4px); }
+      to   { opacity:1; transform:none; filter:blur(0); }
+    }
+    @keyframes counterPop {
+      from { opacity:0; transform:scale(0.85); }
+      to   { opacity:1; transform:scale(1); }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ─────────────────────────────────────────
+       REVEAL SYSTEM
+    ───────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      filter: blur(4px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease), filter 0.8s var(--ease);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+    .reveal-child {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+    .reveal-child.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ─────────────────────────────────────────
+       ① NAV
+    ───────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 48px);
+      max-width: 1100px;
+      z-index: 100;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-radius: var(--r6);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.10);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .nav.scrolled {
+      background: rgba(255,255,255,0.96);
+      box-shadow: 0 4px 32px rgba(0,0,0,0.14);
+    }
+    .nav-logo {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--coral);
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--f6);
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-40);
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      background: var(--coral);
+      color: white;
+      padding: 10px 20px;
+      border-radius: var(--pill);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(255,92,58,0.35);
+    }
+
+    /* ─────────────────────────────────────────
+       ② HERO
+    ───────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: var(--page);
+      position: relative;
+      overflow: hidden;
+      padding: 120px 0 var(--f8);
+    }
+    .hero-blob {
+      position: absolute;
+      pointer-events: none;
+      transition: transform 0.6s var(--ease);
+    }
+    .hero-blob--coral {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse 800px 600px at 110% 60%, rgba(255,92,58,0.14) 0%, transparent 70%);
+    }
+    .hero-blob--aqua {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse 600px 500px at -10% 80%, rgba(43,174,160,0.10) 0%, transparent 70%);
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 52fr 48fr;
+      gap: var(--f8);
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid var(--ink-12);
+      border-radius: var(--pill);
+      padding: 6px 14px;
+      margin-bottom: var(--f5);
+      animation: heroFadeIn 0.9s var(--ease) 0.1s both;
+    }
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--coral);
+      animation: pulse 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    .hero-badge-text {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-70);
+      letter-spacing: 0.02em;
+    }
+    .hero-headline {
+      font-family: var(--display);
+      font-size: clamp(3.2rem, 6.5vw, 6rem);
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      font-variation-settings: 'opsz' 144;
+      animation: heroFadeIn 0.9s var(--ease) 0.2s both;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--coral);
+      font-weight: 700;
+    }
+    .hero-body {
+      font-size: 1.0625rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--ink-70);
+      max-width: 400px;
+      margin-top: var(--f6);
+      animation: heroFadeIn 0.9s var(--ease) 0.35s both;
+    }
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: var(--f5);
+      margin-top: var(--f6);
+      flex-wrap: wrap;
+      animation: heroFadeIn 0.9s var(--ease) 0.45s both;
+    }
+    .btn-primary {
+      background: var(--coral);
+      color: white;
+      padding: 14px 28px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      border-radius: var(--pill);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(255,92,58,0.35);
+    }
+    .btn-secondary {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink-70);
+      transition: color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-secondary:hover { color: var(--ink); }
+    .hero-micro-stats {
+      display: flex;
+      align-items: center;
+      gap: var(--f4);
+      margin-top: var(--f7);
+      flex-wrap: wrap;
+      animation: heroFadeIn 0.9s var(--ease) 0.55s both;
+    }
+    .hero-micro-stats span {
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: var(--ink-40);
+    }
+    .hero-micro-stats .sep {
+      color: var(--ink-20);
+    }
+
+    /* Hero product card */
+    .hero-card-wrap {
+      position: relative;
+      animation: heroFadeIn 0.9s var(--ease) 0.4s both;
+    }
+    .hero-card-orbit {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,92,58,0.25), transparent 70%);
+      filter: blur(40px);
+      pointer-events: none;
+    }
+    .hero-device {
+      background: var(--ink);
+      border-radius: 24px;
+      padding: 3px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.05);
+      animation: float 5s ease-in-out infinite;
+    }
+    .hero-screen {
+      background: #F0EDE8;
+      border-radius: 21px;
+      overflow: hidden;
+    }
+    .app-header {
+      background: white;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .app-logo {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .app-logo-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--coral);
+    }
+    .app-user {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-70);
+    }
+    .app-body {
+      padding: 20px;
+      background: #F8F7F4;
+    }
+    .app-greeting-line {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-70);
+      margin-bottom: 4px;
+    }
+    .app-greeting-sub {
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: var(--ink-40);
+    }
+    .app-balance-card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      margin: 12px 0;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .app-balance-label {
+      font-size: 0.6875rem;
+      font-weight: 400;
+      color: var(--ink-40);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .app-balance-amount {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 2rem;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .app-balance-delta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .app-balance-delta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--coral);
+      flex-shrink: 0;
+    }
+    .app-balance-delta-text {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      color: var(--coral);
+    }
+    .app-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .app-mini-card {
+      background: white;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+    }
+    .app-mini-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: white;
+      margin: 0 auto 6px;
+    }
+    .app-mini-label {
+      font-size: 0.625rem;
+      font-weight: 500;
+      color: var(--ink-70);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .app-mini-sub {
+      font-size: 0.5625rem;
+      color: var(--ink-40);
+    }
+    .app-spending-title {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .app-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .app-bar-label {
+      font-size: 0.625rem;
+      font-weight: 400;
+      color: var(--ink-70);
+      width: 52px;
+      flex-shrink: 0;
+    }
+    .app-bar-track {
+      flex: 1;
+      height: 6px;
+      background: var(--ink-06);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .app-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+    .app-bar-amount {
+      font-size: 0.625rem;
+      font-weight: 500;
+      color: var(--ink);
+      width: 52px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .app-ai-card {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #fff0eb 0%, #ffe8e0 100%);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .app-ai-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--coral);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .app-ai-tag {
+      font-size: 0.625rem;
+      font-weight: 600;
+      color: var(--coral);
+      display: block;
+      margin-bottom: 3px;
+    }
+    .app-ai-text {
+      font-size: 0.6875rem;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .app-ai-link {
+      font-size: 0.5625rem;
+      font-weight: 500;
+      color: var(--coral);
+      display: inline-block;
+      margin-top: 5px;
+    }
+
+    /* ─────────────────────────────────────────
+       ③ TRUST STRIP
+    ───────────────────────────────────────── */
+    .trust-strip {
+      background: var(--ink);
+      padding: 20px 0;
+      overflow: hidden;
+    }
+    .trust-strip-label {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.30);
+      padding-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+    .trust-marquee-wrap {
+      overflow: hidden;
+    }
+    .trust-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .trust-marquee-track span {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.70);
+      white-space: nowrap;
+      padding: 0 var(--f6);
+    }
+
+    /* ─────────────────────────────────────────
+       ④ PROBLEM SECTION
+    ───────────────────────────────────────── */
+    .problem {
+      background: var(--page);
+      padding: var(--f9) 0;
+    }
+    .problem-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .eyebrow {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .eyebrow--coral { color: var(--coral); }
+    .eyebrow--aqua  { color: var(--aqua); }
+    .problem-eyebrow {
+      margin-bottom: var(--f7);
+    }
+    .problem-statement {
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 5.5vw, 5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      font-variation-settings: 'opsz' 144;
+    }
+    .problem-statement em {
+      font-style: italic;
+      color: var(--ink-40);
+    }
+    .problem-pains {
+      margin-top: var(--f8);
+      text-align: left;
+    }
+    .problem-pain {
+      display: flex;
+      align-items: baseline;
+      gap: var(--f4);
+      padding: var(--f5) 0;
+      border-bottom: 1px solid var(--ink-06);
+    }
+    .problem-pain-marker {
+      color: var(--coral);
+      font-size: 1.125rem;
+      font-weight: 300;
+      flex-shrink: 0;
+    }
+    .problem-pain-text {
+      font-size: 1.125rem;
+      font-weight: 300;
+      color: var(--ink-70);
+      line-height: 1.75;
+    }
+    .problem-resolve {
+      margin-top: var(--f7);
+      font-family: var(--display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      color: var(--coral);
+      font-variation-settings: 'opsz' 72;
+    }
+
+    /* ─────────────────────────────────────────
+       ⑤ PRODUCT SHOWCASE
+    ───────────────────────────────────────── */
+    .product {
+      background: var(--ink);
+      padding: var(--f9) 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-bg-blob {
+      position: absolute;
+      right: -200px;
+      top: -200px;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,92,58,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .product-headline {
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: white;
+      font-variation-settings: 'opsz' 144;
+      text-align: center;
+      margin-bottom: var(--f8);
+    }
+    .product-headline em { font-style: italic; }
+    .product-eyebrow {
+      text-align: center;
+      margin-bottom: var(--f5);
+    }
+    .feature-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--f8);
+      align-items: center;
+      margin-bottom: var(--f9);
+    }
+    .feature-row--reversed { direction: rtl; }
+    .feature-row--reversed > * { direction: ltr; }
+
+    .feature-label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--coral);
+      margin-bottom: var(--f5);
+      text-transform: uppercase;
+    }
+    .feature-heading {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 2rem;
+      line-height: 1.1;
+      color: white;
+      margin-bottom: var(--f5);
+      font-variation-settings: 'opsz' 72;
+    }
+    .feature-body {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: var(--f5);
+    }
+    .feature-link--aqua {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--aqua);
+      transition: color 0.2s;
+    }
+    .feature-link--aqua:hover { color: var(--aqua-2); }
+    .feature-link--coral {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--coral);
+      transition: color 0.2s;
+    }
+    .feature-link--coral:hover { color: var(--coral-2); }
+
+    /* Compare card */
+    .compare-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: var(--r5);
+      padding: var(--f6);
+    }
+    .compare-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--f5);
+    }
+    .compare-card-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: white;
+    }
+    .ai-badge {
+      background: rgba(255,92,58,0.15);
+      color: var(--coral);
+      font-size: 0.625rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 99px;
+      letter-spacing: 0.04em;
+    }
+    .compare-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .compare-row:last-child { border-bottom: none; }
+    .compare-name {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: white;
+    }
+    .compare-stars {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.40);
+    }
+    .pill-tag {
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.625rem;
+      font-weight: 600;
+    }
+    .pill-tag--coral { background: rgba(255,92,58,0.18); color: var(--coral); }
+    .pill-tag--aqua  { background: rgba(43,174,160,0.18); color: var(--aqua-2); }
+    .pill-tag--sand  { background: rgba(232,213,168,0.25); color: var(--sand); }
+
+    /* AI chat card */
+    .chat-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: var(--r5);
+      padding: var(--f6);
+    }
+    .chat-card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: var(--f5);
+      padding-bottom: var(--f4);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .chat-ai-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--aqua);
+      animation: pulse 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    .chat-ai-name {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: white;
+    }
+    .chat-bubble-user {
+      background: rgba(255,255,255,0.10);
+      border-radius: 18px 18px 4px 18px;
+      padding: 10px 14px;
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: white;
+      max-width: 85%;
+      margin-left: auto;
+      line-height: 1.5;
+    }
+    .chat-bubble-ai {
+      background: var(--coral);
+      border-radius: 18px 18px 18px 4px;
+      padding: 14px 18px;
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: white;
+      max-width: 90%;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+    .chat-dots {
+      display: inline-flex;
+      gap: 3px;
+      align-items: center;
+      margin-top: 10px;
+      padding: 8px 14px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 18px 18px 18px 4px;
+    }
+    .chat-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.50);
+      animation: blink 1.4s infinite;
+    }
+    .chat-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .chat-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    /* Multi-bank card */
+    .banks-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: var(--r5);
+      padding: var(--f6);
+    }
+    .banks-card-subtitle {
+      font-size: 0.6875rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.40);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .banks-card-total {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: white;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: var(--f5);
+      font-variation-settings: 'opsz' 72;
+    }
+    .bank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .bank-row:last-child { border-bottom: none; }
+    .bank-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bank-initial {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+    .bank-name {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.80);
+    }
+    .bank-balance {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    /* ─────────────────────────────────────────
+       ⑥ HOW IT WORKS
+    ───────────────────────────────────────── */
+    .how {
+      background: var(--page);
+      padding: var(--f9) 0;
+    }
+    .how-header {
+      text-align: center;
+      margin-bottom: var(--f8);
+    }
+    .how-heading {
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-top: var(--f4);
+      letter-spacing: -0.03em;
+      font-variation-settings: 'opsz' 144;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--f6);
+    }
+    .step {
+      position: relative;
+    }
+    .step-number {
+      font-family: var(--display);
+      font-size: 7rem;
+      color: var(--ink-06);
+      line-height: 1;
+      letter-spacing: -0.05em;
+      margin-bottom: calc(-1.5rem);
+      font-variation-settings: 'opsz' 144;
+      user-select: none;
+    }
+    .step-divider {
+      height: 1px;
+      background: var(--ink-12);
+    }
+    .step-label {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.10em;
+      color: var(--coral);
+      text-transform: uppercase;
+      margin-top: var(--f5);
+      margin-bottom: var(--f4);
+    }
+    .step-title {
+      font-family: var(--display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: var(--f4);
+      font-variation-settings: 'opsz' 72;
+    }
+    .step-body {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--ink-70);
+    }
+
+    /* ─────────────────────────────────────────
+       ⑦ NUMBERS / IMPACT
+    ───────────────────────────────────────── */
+    .numbers {
+      background: var(--ink);
+      padding: var(--f9) 0;
+    }
+    .numbers-header {
+      text-align: center;
+      margin-bottom: var(--f8);
+    }
+    .numbers-heading {
+      font-family: var(--display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      color: white;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-variation-settings: 'opsz' 144;
+      margin-top: var(--f4);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--f6);
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-number {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(3rem, 5vw, 5rem);
+      color: var(--coral);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variation-settings: 'opsz' 144;
+      display: block;
+      margin-bottom: var(--f4);
+    }
+    .stat-label {
+      font-size: 0.9375rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.50);
+      line-height: 1.4;
+    }
+    .testimonial-block {
+      margin-top: var(--f8);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: var(--f8);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--f6);
+    }
+    .testimonial-quote {
+      font-family: var(--display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.75rem;
+      line-height: 1.3;
+      color: white;
+      max-width: 680px;
+      font-variation-settings: 'opsz' 72;
+    }
+    .testimonial-attr {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.40);
+      margin-top: var(--f5);
+    }
+    .testimonial-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--f4);
+      flex-shrink: 0;
+    }
+    .avatar-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--aqua);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      color: white;
+    }
+    .stars-row {
+      display: flex;
+      gap: 2px;
+      color: var(--coral);
+      font-size: 0.875rem;
+    }
+
+    /* ─────────────────────────────────────────
+       ⑧ COMING SOON — BENTO
+    ───────────────────────────────────────── */
+    .coming {
+      background: var(--page);
+      padding: var(--f9) 0;
+    }
+    .coming-header {
+      margin-bottom: var(--f8);
+    }
+    .coming-heading {
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+      font-variation-settings: 'opsz' 144;
+      margin-top: var(--f4);
+    }
+    .coming-heading em {
+      font-style: italic;
+      color: var(--coral);
+    }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: var(--f5);
+    }
+    .bento-card {
+      border-radius: var(--r5);
+      padding: var(--f6);
+    }
+    .bento-card--a {
+      background: var(--aqua);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 360px;
+      grid-row: span 2;
+    }
+    .bento-card--b {
+      background: var(--coral);
+      color: white;
+    }
+    .bento-card--c {
+      background: var(--surface);
+      border: 1px solid var(--ink-12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 360px;
+      grid-row: span 2;
+    }
+    .bento-card--d {
+      background: #14213D;
+      color: white;
+    }
+    .bento-eyebrow {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.60;
+      margin-bottom: var(--f5);
+    }
+    .bento-title {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      font-variation-settings: 'opsz' 72;
+    }
+    .bento-body {
+      font-size: 0.9375rem;
+      font-weight: 300;
+      line-height: 1.65;
+      opacity: 0.65;
+      margin-top: var(--f4);
+    }
+    .bento-chat-preview {
+      margin-top: var(--f5);
+      background: rgba(255,255,255,0.15);
+      border-radius: var(--r4);
+      padding: var(--f4);
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: white;
+      opacity: 0.85;
+      line-height: 1.5;
+    }
+    .bento-live-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: var(--f5);
+    }
+    .bento-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--aqua);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .bento-live-text {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.60);
+    }
+
+    /* ─────────────────────────────────────────
+       ⑨ CTA
+    ───────────────────────────────────────── */
+    .cta-section {
+      background: var(--ink);
+      padding: var(--f10) 0;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .cta-bg-coral {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 700px 500px at 90% 10%, rgba(255,92,58,0.20) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .cta-bg-aqua {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 600px 400px at 10% 90%, rgba(43,174,160,0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .cta-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .cta-pill-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      padding: 6px 16px;
+      border-radius: 99px;
+      color: rgba(255,255,255,0.50);
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin-bottom: var(--f7);
+    }
+    .cta-headline {
+      font-family: var(--display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(3rem, 7vw, 7rem);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: white;
+      font-variation-settings: 'opsz' 144;
+    }
+    .cta-body {
+      font-size: 1.125rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.50);
+      margin: var(--f6) 0 var(--f7);
+    }
+    .cta-form {
+      display: flex;
+      gap: var(--f3);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .cta-input {
+      flex: 1;
+      padding: 16px 20px;
+      border-radius: var(--pill);
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.07);
+      color: white;
+      font-size: 0.9375rem;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .cta-input::placeholder { color: rgba(255,255,255,0.25); }
+    .cta-input:focus {
+      border-color: rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.10);
+    }
+    .cta-btn {
+      background: var(--coral);
+      color: white;
+      padding: 16px 24px;
+      border-radius: var(--pill);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(255,92,58,0.40);
+    }
+    .cta-btn:disabled {
+      cursor: default;
+      transform: none;
+      box-shadow: none;
+    }
+    .cta-micro {
+      margin-top: var(--f5);
+      font-size: 0.8125rem;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* ─────────────────────────────────────────
+       ⑩ FOOTER
+    ───────────────────────────────────────── */
+    .footer {
+      background: #101010;
+      padding: var(--f8) 0 var(--f7);
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: var(--f6);
+      align-items: start;
+    }
+    .footer-logo {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--f4);
+    }
+    .footer-logo-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--coral);
+    }
+    .footer-tagline {
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.6;
+    }
+    .footer-copy {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.20);
+      margin-top: var(--f6);
+    }
+    .footer-links-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--f4);
+    }
+    .footer-link-row {
+      display: flex;
+      gap: var(--f5);
+      flex-wrap: wrap;
+    }
+    .footer-link-row a {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.40);
+      transition: color 0.2s ease;
+    }
+    .footer-link-row a:hover { color: white; }
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      gap: var(--f4);
+      align-items: flex-end;
+    }
+    .footer-legal-row {
+      display: flex;
+      gap: var(--f5);
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .footer-legal-row a {
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.25);
+      transition: color 0.2s ease;
+    }
+    .footer-legal-row a:hover { color: rgba(255,255,255,0.60); }
+    .footer-made {
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.20);
+    }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE — MOBILE
+    ───────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav { padding: 12px 18px; }
+
+      .hero { padding: 100px 0 var(--f7); }
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: var(--f6);
+      }
+      .hero-card-wrap { order: 2; }
+      .hero-left { order: 1; }
+
+      .feature-row {
+        grid-template-columns: 1fr;
+        gap: var(--f6);
+      }
+      .feature-row--reversed { direction: ltr; }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+        gap: var(--f7);
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--f5);
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .bento-card--a { grid-row: span 1; min-height: auto; }
+      .bento-card--c { grid-row: span 1; min-height: auto; }
+
+      .testimonial-block {
+        flex-direction: column;
+        gap: var(--f5);
+      }
+      .testimonial-right { align-items: flex-start; flex-direction: row; }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: var(--f6);
+      }
+      .footer-right { align-items: flex-start; }
+      .footer-legal-row { justify-content: flex-start; }
+
+      .cta-form {
+        flex-direction: column;
+      }
+      .cta-btn { width: 100%; }
+
+      .problem-pains { text-align: left; }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-micro-stats { gap: var(--f3); }
+      .wrap { padding: 0 var(--f5); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ① NAV ──────────────────────────────── -->
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#" class="nav-logo" aria-label="ashii home">
+      ashii
+      <span class="nav-logo-dot" aria-hidden="true"></span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#product">Product</a></li>
+      <li><a href="#compare">Compare</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <a href="#cta" class="nav-cta btn-primary">Get early access</a>
+  </nav>
+
+
+  <!-- ② HERO ──────────────────────────────── -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-blob hero-blob--coral" data-speed="1.2" aria-hidden="true"></div>
+    <div class="hero-blob hero-blob--aqua"  data-speed="0.8" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <div class="hero-inner">
+
+        <!-- LEFT -->
+        <div class="hero-left">
+          <div class="hero-badge" role="note">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span class="hero-badge-text">Smart finance · UAE</span>
+          </div>
+
+          <h1 class="hero-headline" id="hero-heading">
+            Your finances<br>
+            are scattered.<br>
+            We fix<br>
+            <em>that.</em>
+          </h1>
+
+          <p class="hero-body">
+            Ashii connects your UAE bank accounts, compares every financial product, and tells you exactly where your money should go — in seconds.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#cta" class="btn-primary">Join the waitlist</a>
+            <a href="#product" class="btn-secondary">See how it works →</a>
+          </div>
+
+          <div class="hero-micro-stats" aria-label="Key highlights">
+            <span>12 UAE banks integrated</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>Free to join</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>2 minutes to connect</span>
+          </div>
+        </div>
+
+        <!-- RIGHT — product card -->
+        <div class="hero-card-wrap" aria-label="Ashii app preview" role="img">
+          <div class="hero-device">
+            <div class="hero-screen">
+
+              <!-- App chrome -->
+              <div class="app-header">
+                <div class="app-logo">
+                  ashii<span class="app-logo-dot" aria-hidden="true"></span>
+                </div>
+                <span class="app-user">Sara Al-Rashid ▾</span>
+              </div>
+
+              <!-- App content -->
+              <div class="app-body">
+                <p class="app-greeting-line">Good morning, Sara</p>
+                <p class="app-greeting-sub">Here's your financial picture</p>
+
+                <!-- Balance card -->
+                <div class="app-balance-card">
+                  <p class="app-balance-label">Total balance</p>
+                  <p class="app-balance-amount">AED 24,580</p>
+                  <div class="app-balance-delta">
+                    <span class="app-balance-delta-dot" aria-hidden="true"></span>
+                    <span class="app-balance-delta-text">↑ AED +1,240 this month</span>
+                  </div>
+                </div>
+
+                <!-- Mini tab cards -->
+                <div class="app-mini-grid">
+                  <div class="app-mini-card">
+                    <div class="app-mini-icon" style="background:var(--aqua);">$</div>
+                    <span class="app-mini-label">Cards</span>
+                    <span class="app-mini-sub">3 linked</span>
+                  </div>
+                  <div class="app-mini-card">
+                    <div class="app-mini-icon" style="background:var(--coral);">B</div>
+                    <span class="app-mini-label">Banks</span>
+                    <span class="app-mini-sub">4 linked</span>
+                  </div>
+                  <div class="app-mini-card">
+                    <div class="app-mini-icon" style="background:var(--grape);">%</div>
+                    <span class="app-mini-label">Savings</span>
+                    <span class="app-mini-sub">AED 5,200</span>
+                  </div>
+                </div>
+
+                <!-- Spending bars -->
+                <p class="app-spending-title">This month</p>
+                <div class="app-bar-row">
+                  <span class="app-bar-label">Housing</span>
+                  <div class="app-bar-track"><div class="app-bar-fill" style="width:42%;background:var(--aqua);"></div></div>
+                  <span class="app-bar-amount">AED 3,460</span>
+                </div>
+                <div class="app-bar-row">
+                  <span class="app-bar-label">Food</span>
+                  <div class="app-bar-track"><div class="app-bar-fill" style="width:26%;background:var(--coral);"></div></div>
+                  <span class="app-bar-amount">AED 2,140</span>
+                </div>
+                <div class="app-bar-row">
+                  <span class="app-bar-label">Transport</span>
+                  <div class="app-bar-track"><div class="app-bar-fill" style="width:16%;background:var(--peach);"></div></div>
+                  <span class="app-bar-amount">AED 1,320</span>
+                </div>
+                <div class="app-bar-row">
+                  <span class="app-bar-label">Other</span>
+                  <div class="app-bar-track"><div class="app-bar-fill" style="width:12%;background:var(--sand);"></div></div>
+                  <span class="app-bar-amount">AED 990</span>
+                </div>
+
+                <!-- AI tip -->
+                <div class="app-ai-card">
+                  <div class="app-ai-icon" aria-hidden="true">✦</div>
+                  <div>
+                    <span class="app-ai-tag">AI Tip</span>
+                    <p class="app-ai-text">Switch to Mashreq Cashback — save AED 340/mo</p>
+                    <a href="#" class="app-ai-link">See details →</a>
+                  </div>
+                </div>
+
+              </div><!-- /app-body -->
+            </div><!-- /hero-screen -->
+          </div><!-- /hero-device -->
+          <div class="hero-card-orbit" aria-hidden="true"></div>
+        </div><!-- /hero-card-wrap -->
+
+      </div><!-- /hero-inner -->
+    </div><!-- /wrap -->
+  </section>
+
+
+  <!-- ③ TRUST STRIP ─────────────────────── -->
+  <div class="trust-strip" aria-label="Supported banks">
+    <p class="trust-strip-label">Connecting UAE residents to:</p>
+    <div class="trust-marquee-wrap">
+      <div class="trust-marquee-track" aria-hidden="true">
+        <!-- First copy -->
+        <span>Emirates NBD</span>
+        <span>·</span>
+        <span>First Abu Dhabi Bank</span>
+        <span>·</span>
+        <span>ADCB</span>
+        <span>·</span>
+        <span>Dubai Islamic Bank</span>
+        <span>·</span>
+        <span>Mashreq</span>
+        <span>·</span>
+        <span>Rakbank</span>
+        <span>·</span>
+        <span>HSBC UAE</span>
+        <span>·</span>
+        <span>Standard Chartered</span>
+        <span>·</span>
+        <span>CBD</span>
+        <span>·</span>
+        <span>ENBD Islamic</span>
+        <span style="padding-right:var(--f7);"></span>
+        <!-- Second copy for seamless loop -->
+        <span>Emirates NBD</span>
+        <span>·</span>
+        <span>First Abu Dhabi Bank</span>
+        <span>·</span>
+        <span>ADCB</span>
+        <span>·</span>
+        <span>Dubai Islamic Bank</span>
+        <span>·</span>
+        <span>Mashreq</span>
+        <span>·</span>
+        <span>Rakbank</span>
+        <span>·</span>
+        <span>HSBC UAE</span>
+        <span>·</span>
+        <span>Standard Chartered</span>
+        <span>·</span>
+        <span>CBD</span>
+        <span>·</span>
+        <span>ENBD Islamic</span>
+        <span style="padding-right:var(--f7);"></span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ④ PROBLEM SECTION ─────────────────── -->
+  <section class="problem" aria-labelledby="problem-heading">
+    <div class="wrap">
+      <div class="problem-inner">
+        <p class="eyebrow eyebrow--coral problem-eyebrow reveal">THE PROBLEM</p>
+        <h2 class="problem-statement reveal" id="problem-heading">
+          The average UAE resident has money in<br>
+          3 banks, 2 credit cards, and 4 apps<br>
+          <em>— and still has no idea where they stand.</em>
+        </h2>
+
+        <div class="problem-pains reveal-group">
+          <div class="problem-pain reveal-child">
+            <span class="problem-pain-marker" aria-hidden="true">—</span>
+            <span class="problem-pain-text">Your savings rate? Unknown.</span>
+          </div>
+          <div class="problem-pain reveal-child">
+            <span class="problem-pain-marker" aria-hidden="true">—</span>
+            <span class="problem-pain-text">Your best credit card deal? Missed.</span>
+          </div>
+          <div class="problem-pain reveal-child">
+            <span class="problem-pain-marker" aria-hidden="true">—</span>
+            <span class="problem-pain-text">Your net worth? A guess.</span>
+          </div>
+        </div>
+
+        <p class="problem-resolve reveal">Ashii changes all of this.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ⑤ PRODUCT SHOWCASE ──────────────── -->
+  <section class="product" id="product" aria-labelledby="product-heading">
+    <div class="product-bg-blob" aria-hidden="true"></div>
+    <div class="wrap">
+
+      <p class="eyebrow eyebrow--aqua product-eyebrow reveal">THE PRODUCT</p>
+      <h2 class="product-headline reveal" id="product-heading">
+        Everything you need to know<br>
+        <em>about your money. In one place.</em>
+      </h2>
+
+      <!-- Row 1: Compare -->
+      <div class="feature-row reveal" id="compare">
+        <!-- Visual LEFT -->
+        <div class="compare-card" aria-label="Credit card comparison preview">
+          <div class="compare-card-header">
+            <span class="compare-card-title">Best credit cards for you</span>
+            <span class="ai-badge">✦ AI ranked</span>
+          </div>
+          <div class="compare-row">
+            <span class="compare-name">Mashreq Cashback</span>
+            <span class="compare-stars">★ 4.8</span>
+            <span class="pill-tag pill-tag--coral">Save AED 340/mo</span>
+          </div>
+          <div class="compare-row">
+            <span class="compare-name">FAB Rewards</span>
+            <span class="compare-stars">★ 4.5</span>
+            <span class="pill-tag pill-tag--aqua">Save AED 180/mo</span>
+          </div>
+          <div class="compare-row">
+            <span class="compare-name">ADCB Air Miles</span>
+            <span class="compare-stars">★ 4.2</span>
+            <span class="pill-tag pill-tag--sand">1.5% back</span>
+          </div>
+        </div>
+
+        <!-- Text RIGHT -->
+        <div>
+          <p class="feature-label">01 · COMPARE</p>
+          <h3 class="feature-heading">Every financial product, ranked for you.</h3>
+          <p class="feature-body">Ashii scans 200+ UAE financial products and surfaces the ones that actually fit your life — based on your real spending.</p>
+          <a href="#" class="feature-link--aqua">See all comparisons →</a>
+        </div>
+      </div>
+
+      <!-- Row 2: AI Advisor (reversed) -->
+      <div class="feature-row feature-row--reversed reveal">
+        <!-- Text LEFT (visually, direction:rtl reverses rendering) -->
+        <div>
+          <p class="feature-label">02 · AI ADVISOR</p>
+          <h3 class="feature-heading">Advice that knows your numbers.</h3>
+          <p class="feature-body">Your Ashii AI reads your actual transaction history, not a questionnaire. It spots what you're overpaying for and tells you how to fix it.</p>
+          <a href="#" class="feature-link--coral">Try the AI advisor →</a>
+        </div>
+
+        <!-- Visual RIGHT -->
+        <div class="chat-card" aria-label="AI advisor chat preview">
+          <div class="chat-card-header">
+            <span class="chat-ai-dot" aria-hidden="true"></span>
+            <span class="chat-ai-name">Ashii AI</span>
+          </div>
+          <div class="chat-bubble-user">"What's my best money move this month?"</div>
+          <div class="chat-bubble-ai">Switch your Emirates NBD salary account to ADCB — you'll earn AED 340/mo more in interest at your balance level. Want me to show you how?</div>
+          <div class="chat-dots" aria-label="AI is thinking">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: Full Picture -->
+      <div class="feature-row reveal" style="margin-bottom:0;">
+        <!-- Visual LEFT -->
+        <div class="banks-card" aria-label="Multi-bank balance overview">
+          <p class="banks-card-subtitle">Total net worth</p>
+          <p class="banks-card-total">AED 128,400</p>
+          <div class="bank-row">
+            <div class="bank-row-left">
+              <div class="bank-initial" style="background:var(--ink);">E</div>
+              <span class="bank-name">Emirates NBD</span>
+            </div>
+            <span class="bank-balance">AED 24,580</span>
+          </div>
+          <div class="bank-row">
+            <div class="bank-row-left">
+              <div class="bank-initial" style="background:var(--coral);">A</div>
+              <span class="bank-name">ADCB</span>
+            </div>
+            <span class="bank-balance">AED 45,200</span>
+          </div>
+          <div class="bank-row">
+            <div class="bank-row-left">
+              <div class="bank-initial" style="background:var(--aqua);">F</div>
+              <span class="bank-name">FAB</span>
+            </div>
+            <span class="bank-balance">AED 38,400</span>
+          </div>
+          <div class="bank-row">
+            <div class="bank-row-left">
+              <div class="bank-initial" style="background:var(--grape);">D</div>
+              <span class="bank-name">DIB</span>
+            </div>
+            <span class="bank-balance">AED 20,220</span>
+          </div>
+        </div>
+
+        <!-- Text RIGHT -->
+        <div>
+          <p class="feature-label">03 · FULL PICTURE</p>
+          <h3 class="feature-heading">See everything. Owe nothing.</h3>
+          <p class="feature-body">Connect every account, every card, every investment. Ashii gives you a single, live view of your complete financial life — across all your UAE banks, with zero compromise on security.</p>
+          <a href="#" class="feature-link--aqua">Connect your accounts →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ⑥ HOW IT WORKS ──────────────────── -->
+  <section class="how" id="how" aria-labelledby="how-heading">
+    <div class="wrap">
+      <div class="how-header">
+        <p class="eyebrow eyebrow--aqua reveal">HOW IT WORKS</p>
+        <h2 class="how-heading reveal" id="how-heading">Up and running in two minutes.</h2>
+      </div>
+
+      <div class="steps-grid reveal-group">
+        <!-- Step 1 -->
+        <div class="step reveal-child">
+          <div class="step-number" aria-hidden="true">01</div>
+          <div class="step-divider"></div>
+          <p class="step-label">Step 01</p>
+          <h3 class="step-title">Connect</h3>
+          <p class="step-body">Securely link your UAE bank accounts with Open Banking. Ashii never stores your credentials.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step reveal-child">
+          <div class="step-number" aria-hidden="true">02</div>
+          <div class="step-divider"></div>
+          <p class="step-label">Step 02</p>
+          <h3 class="step-title">Compare</h3>
+          <p class="step-body">See every credit card, loan, and account ranked by what saves you the most money.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step reveal-child">
+          <div class="step-number" aria-hidden="true">03</div>
+          <div class="step-divider"></div>
+          <p class="step-label">Step 03</p>
+          <h3 class="step-title">Act</h3>
+          <p class="step-body">Get personalised AI recommendations and execute the best ones in one tap.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ⑦ THE NUMBERS ───────────────────── -->
+  <section class="numbers" aria-labelledby="numbers-heading">
+    <div class="wrap">
+      <div class="numbers-header">
+        <p class="eyebrow eyebrow--aqua reveal">THE IMPACT</p>
+        <h2 class="numbers-heading reveal" id="numbers-heading">Real savings. Real people.</h2>
+      </div>
+
+      <div class="stats-grid reveal-group">
+        <div class="stat-item reveal-child">
+          <span class="stat-number"
+            data-target="1240"
+            data-prefix="AED "
+            aria-label="Average monthly savings per user: AED 1,240">0</span>
+          <p class="stat-label">Average monthly savings per user</p>
+        </div>
+        <div class="stat-item reveal-child">
+          <span class="stat-number"
+            data-target="50000"
+            data-suffix="+"
+            aria-label="50,000+ UAE residents on waitlist">0</span>
+          <p class="stat-label">UAE residents on waitlist</p>
+        </div>
+        <div class="stat-item reveal-child">
+          <span class="stat-number"
+            data-target="12"
+            aria-label="12 major UAE banks connected">0</span>
+          <p class="stat-label">Major UAE banks connected</p>
+        </div>
+        <div class="stat-item reveal-child">
+          <span class="stat-number"
+            data-target="4.9"
+            data-suffix=" ★"
+            aria-label="4.9 star average satisfaction rating">0</span>
+          <p class="stat-label">Average satisfaction rating</p>
+        </div>
+      </div>
+
+      <div class="testimonial-block reveal">
+        <div>
+          <blockquote class="testimonial-quote">
+            "I was paying AED 2,400 a year in unnecessary bank fees. Ashii spotted it in my second week."
+          </blockquote>
+          <p class="testimonial-attr">— Fatima A., Abu Dhabi · Product Manager</p>
+        </div>
+        <div class="testimonial-right">
+          <div class="avatar-circle" aria-label="Fatima A.">FA</div>
+          <div class="stars-row" aria-label="5 star rating">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ⑧ COMING SOON ───────────────────── -->
+  <section class="coming" aria-labelledby="coming-heading">
+    <div class="wrap">
+      <div class="coming-header reveal">
+        <p class="eyebrow eyebrow--coral">COMING NEXT</p>
+        <h2 class="coming-heading" id="coming-heading">
+          We're just getting <em>started.</em>
+        </h2>
+      </div>
+
+      <div class="bento-grid reveal-group">
+
+        <!-- Card A — tall aqua -->
+        <div class="bento-card bento-card--a reveal-child">
+          <div>
+            <p class="bento-eyebrow">Personalised</p>
+            <h3 class="bento-title">Recommendations built for you.</h3>
+          </div>
+          <p class="bento-body">Ashii learns from your habits and surfaces opportunities before you even think to look. The more you use it, the smarter it gets.</p>
+        </div>
+
+        <!-- Card B — coral -->
+        <div class="bento-card bento-card--b reveal-child">
+          <h3 class="bento-title" style="font-size:1.5rem;">AI Financial Advisor</h3>
+          <div class="bento-chat-preview">
+            "You could save AED 4,080 this year by switching to FAB — want to see how?" ✦
+          </div>
+        </div>
+
+        <!-- Card C — white, tall -->
+        <div class="bento-card bento-card--c reveal-child">
+          <div>
+            <h3 class="bento-title" style="color:var(--ink);">Your complete financial life.</h3>
+          </div>
+          <p class="bento-body" style="color:var(--ink-70);">All your accounts, cards, loans, and investments — in one view. No more switching between 5 apps. No more guessing.</p>
+        </div>
+
+        <!-- Card D — dark navy -->
+        <div class="bento-card bento-card--d reveal-child">
+          <h3 class="bento-title" style="font-size:1.375rem;">Real-time insights</h3>
+          <div class="bento-live-row">
+            <span class="bento-live-dot" aria-hidden="true"></span>
+            <span class="bento-live-text">Live transaction monitoring · Always on</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ⑨ CTA ─────────────────────────────── -->
+  <section class="cta-section" id="cta" aria-labelledby="cta-heading">
+    <div class="cta-bg-coral" aria-hidden="true"></div>
+    <div class="cta-bg-aqua"  aria-hidden="true"></div>
+
+    <div class="cta-inner">
+      <span class="cta-pill-badge reveal">Currently accepting early access</span>
+      <h2 class="cta-headline reveal" id="cta-heading">"Take control."</h2>
+      <p class="cta-body reveal">
+        Join thousands of UAE residents already using Ashii to understand, optimise, and grow their money.
+      </p>
+
+      <form class="cta-form reveal" aria-label="Early access sign-up">
+        <label for="cta-email" class="sr-only">Email address</label>
+        <input
+          class="cta-input"
+          type="email"
+          id="cta-email"
+          name="email"
+          placeholder="your@email.com"
+          autocomplete="email"
+          required
+        />
+        <button type="submit" class="cta-btn">Get early access</button>
+      </form>
+
+      <p class="cta-micro reveal">No credit card · Free forever · Unsubscribe anytime</p>
+    </div>
+  </section>
+
+
+  <!-- ⑩ FOOTER ─────────────────────────── -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="wrap">
+      <div class="footer-inner">
+
+        <!-- Left col -->
+        <div>
+          <div class="footer-logo">
+            ashii
+            <span class="footer-logo-dot" aria-hidden="true"></span>
+          </div>
+          <p class="footer-tagline">Financial clarity for UAE residents.</p>
+          <p class="footer-copy">© 2025 Ashii Financial Technologies</p>
+        </div>
+
+        <!-- Middle col -->
+        <nav class="footer-links-col" aria-label="Footer navigation">
+          <div class="footer-link-row">
+            <a href="#product">Product</a>
+            <a href="#compare">Compare</a>
+            <a href="#how">How it works</a>
+          </div>
+          <div class="footer-link-row">
+            <a href="#">Blog</a>
+            <a href="#">Careers</a>
+            <a href="#">Press</a>
+          </div>
+        </nav>
+
+        <!-- Right col -->
+        <div class="footer-right">
+          <nav class="footer-legal-row" aria-label="Legal links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+          </nav>
+          <p class="footer-made">Made with care in Dubai. 🇦🇪</p>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ─────────────────────────────────────
+       JAVASCRIPT
+  ───────────────────────────────────────── -->
+  <style>
+    /* Screen-reader only utility */
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+
+  <script>
+    // ① Nav scroll class
+    const nav = document.querySelector('.nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ② IntersectionObserver reveal
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    // ③ Staggered children reveal
+    document.querySelectorAll('.reveal-group').forEach(group => {
+      const obs = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) {
+          group.querySelectorAll('.reveal-child').forEach((child, i) => {
+            setTimeout(() => child.classList.add('in'), i * 100);
+          });
+          obs.unobserve(group);
+        }
+      }, { threshold: 0.2 });
+      obs.observe(group);
+    });
+
+    // ④ Counter animation
+    function animateCount(el, target, prefix, suffix) {
+      const duration = 2000;
+      const start = performance.now();
+      const isDecimal = target % 1 !== 0;
+      (function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        const value = isDecimal
+          ? (ease * target).toFixed(1)
+          : Math.floor(ease * target);
+        el.textContent = prefix + Number(value).toLocaleString() + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      })(start);
+      // kick off first frame
+      requestAnimationFrame(function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        const value = isDecimal
+          ? (ease * target).toFixed(1)
+          : Math.floor(ease * target);
+        el.textContent = prefix + Number(value).toLocaleString() + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      });
+    }
+
+    const counterObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const el = e.target;
+          const target = parseFloat(el.dataset.target);
+          const prefix = el.dataset.prefix || '';
+          const suffix = el.dataset.suffix || '';
+          const duration = 2000;
+          const start = performance.now();
+          const isDecimal = target % 1 !== 0;
+          requestAnimationFrame(function tick(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const ease = 1 - Math.pow(1 - progress, 3);
+            const value = isDecimal
+              ? (ease * target).toFixed(1)
+              : Math.floor(ease * target);
+            el.textContent = prefix + Number(value).toLocaleString() + suffix;
+            if (progress < 1) requestAnimationFrame(tick);
+          });
+          counterObs.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-target]').forEach(el => counterObs.observe(el));
+
+    // ⑤ Hero parallax on mouse move
+    const hero = document.querySelector('.hero');
+    if (hero) {
+      hero.addEventListener('mousemove', (e) => {
+        const { left, top, width, height } = hero.getBoundingClientRect();
+        const x = (e.clientX - left - width / 2) / width;
+        const y = (e.clientY - top - height / 2) / height;
+        hero.querySelectorAll('.hero-blob').forEach(blob => {
+          const speed = parseFloat(blob.dataset.speed) || 1;
+          blob.style.transform = `translate(${x * 30 * speed}px, ${y * 20 * speed}px)`;
+        });
+      }, { passive: true });
+    }
+
+    // ⑥ CTA form
+    const ctaForm = document.querySelector('.cta-form');
+    if (ctaForm) {
+      ctaForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const btn = ctaForm.querySelector('button');
+        btn.textContent = "You're on the list ✓";
+        btn.style.background = 'var(--aqua)';
+        btn.disabled = true;
+      });
+    }
+  </script>
+
+
+  <!-- ══════════════════════════════════════════════
+       CHATBOT WIDGET
+  ══════════════════════════════════════════════ -->
+  <style>
+    .chat-fab {
+      position: fixed; bottom: 28px; right: 28px; z-index: 1000;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--coral); border: none; cursor: pointer;
+      box-shadow: 0 6px 28px rgba(255,92,58,.42);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .2s;
+    }
+    .chat-fab:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(255,92,58,.55); }
+    .chat-fab.is-open { background: var(--ink); }
+    .chat-fab svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .chat-fab .i-chat  { display: block; }
+    .chat-fab .i-close { display: none; }
+    .chat-fab.is-open .i-chat  { display: none; }
+    .chat-fab.is-open .i-close { display: block; }
+    .chat-fab-dot {
+      position: absolute; top: 1px; right: 1px;
+      width: 17px; height: 17px; border-radius: 50%;
+      background: #fff; color: var(--coral);
+      font-family: var(--body); font-size: 9px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 2px var(--coral);
+    }
+
+    .chat-box {
+      position: fixed; bottom: 96px; right: 28px; z-index: 999;
+      width: 360px; max-height: 540px;
+      background: #fff; border-radius: var(--r5);
+      box-shadow: 0 24px 80px rgba(0,0,0,.18), 0 0 0 1px var(--ink-12);
+      display: flex; flex-direction: column; overflow: hidden;
+      opacity: 0; transform: translateY(18px) scale(.96);
+      pointer-events: none;
+      transition: opacity .32s var(--ease), transform .32s var(--ease);
+    }
+    .chat-box.is-open { opacity: 1; transform: none; pointer-events: all; }
+
+    .chat-head {
+      background: var(--ink); padding: 16px 20px;
+      display: flex; align-items: center; gap: 12px; flex-shrink: 0;
+    }
+    .chat-head-av {
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--coral), var(--coral-deep));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--display); font-size: 1rem; color: #fff; font-weight: 700;
+    }
+    .chat-head-name { font-family: var(--display); color: #fff; font-size: .9375rem; font-weight: 700; line-height: 1.2; }
+    .chat-head-sub  { display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+    .chat-head-sub span { font-family: var(--body); font-size: .6875rem; color: rgba(255,255,255,.40); }
+    .chat-live { width: 6px; height: 6px; border-radius: 50%; background: #4ADE80; flex-shrink: 0; animation: pulse 2s ease-in-out infinite; }
+
+    .chat-msgs {
+      flex: 1; overflow-y: auto; padding: 18px 14px;
+      display: flex; flex-direction: column; gap: 10px; background: #F8F7F4;
+    }
+    .chat-msgs::-webkit-scrollbar { width: 3px; }
+    .chat-msgs::-webkit-scrollbar-thumb { background: var(--ink-20); border-radius: 99px; }
+
+    .chat-ts { text-align: center; font-family: var(--body); font-size: .5625rem; color: var(--ink-40); text-transform: uppercase; letter-spacing: .05em; margin: 2px 0; }
+
+    .msg-row { display: flex; gap: 8px; align-items: flex-end; }
+    .msg-row.bot  { align-self: flex-start; max-width: 90%; }
+    .msg-row.user { align-self: flex-end; flex-direction: row-reverse; max-width: 78%; }
+    .msg-av {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--coral), var(--coral-deep));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--body); font-size: .5625rem; font-weight: 700; color: #fff;
+    }
+    .msg-bub {
+      padding: 10px 14px; border-radius: 18px; line-height: 1.55;
+      font-family: var(--body); font-size: .875rem;
+      animation: bub-in .28s var(--ease) both;
+    }
+    .msg-row.bot  .msg-bub { background: #fff; color: var(--ink); border-bottom-left-radius: 5px; box-shadow: 0 1px 8px rgba(0,0,0,.07); }
+    .msg-row.user .msg-bub { background: var(--coral); color: #fff; border-bottom-right-radius: 5px; }
+    @keyframes bub-in { from { opacity:0; transform:translateY(6px) scale(.97); } to { opacity:1; transform:none; } }
+
+    .msg-dots { display: flex; gap: 4px; align-items: center; padding: 3px 2px; }
+    .msg-dots span { width: 5px; height: 5px; border-radius: 50%; background: var(--ink-40); animation: blink 1.3s infinite; }
+    .msg-dots span:nth-child(2) { animation-delay: .2s; }
+    .msg-dots span:nth-child(3) { animation-delay: .4s; }
+
+    .chat-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px 12px; flex-shrink: 0; background: #F8F7F4; }
+    .chat-chip {
+      padding: 6px 13px; border-radius: var(--pill);
+      border: 1.5px solid var(--ink-12); background: #fff;
+      font-family: var(--body); font-size: .75rem; font-weight: 500; color: var(--ink);
+      cursor: pointer;
+      transition: background .18s, border-color .18s, color .18s;
+    }
+    .chat-chip:hover { background: var(--coral-mist); border-color: var(--coral); color: var(--coral); }
+
+    .chat-bar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 11px 13px; border-top: 1px solid var(--ink-12); background: #fff; flex-shrink: 0;
+    }
+    .chat-inp {
+      flex: 1; border: 1.5px solid var(--ink-12); border-radius: var(--pill);
+      padding: 9px 15px; font-family: var(--body); font-size: .875rem; color: var(--ink);
+      outline: none; background: #FAFAF8; transition: border-color .2s, background .2s;
+    }
+    .chat-inp::placeholder { color: var(--ink-40); }
+    .chat-inp:focus { border-color: var(--coral); background: #fff; }
+    .chat-go {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      background: var(--coral); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform .18s, background .18s;
+    }
+    .chat-go:hover { transform: scale(1.08); background: var(--coral-deep); }
+    .chat-go svg { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+    @media (max-width: 480px) {
+      .chat-box { width: calc(100vw - 24px); right: 12px; bottom: 86px; }
+      .chat-fab { right: 12px; bottom: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .chat-box, .msg-bub, .chat-fab { transition: none !important; animation: none !important; }
+    }
+  </style>
+
+  <!-- FAB -->
+  <button class="chat-fab" id="chatFab" aria-label="Open Ashii chat">
+    <span class="chat-fab-dot">1</span>
+    <svg class="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <svg class="i-close" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+
+  <!-- Panel -->
+  <div class="chat-box" id="chatBox" role="dialog" aria-label="Ashii AI chat">
+    <div class="chat-head">
+      <div class="chat-head-av">a</div>
+      <div>
+        <div class="chat-head-name">Ashii AI</div>
+        <div class="chat-head-sub"><span class="chat-live"></span><span>Your financial advisor</span></div>
+      </div>
+    </div>
+
+    <div class="chat-msgs" id="chatMsgs">
+      <div class="chat-ts">Now</div>
+      <div class="msg-row bot">
+        <div class="msg-av">a</div>
+        <div class="msg-bub">Hey! 👋 I'm your Ashii AI advisor.<br><br>I help UAE residents find the best financial products, cut unnecessary fees, and grow their savings — all for free.</div>
+      </div>
+      <div class="msg-row bot">
+        <div class="msg-av">a</div>
+        <div class="msg-bub">Did you know the average UAE resident overpays <strong style="color:var(--coral)">AED 1,200/year</strong> in bank fees? Let me check if you are too. 💡</div>
+      </div>
+    </div>
+
+    <div class="chat-chips" id="chatChips">
+      <button class="chat-chip" data-q="What's the best cashback credit card in UAE?">Best cashback card?</button>
+      <button class="chat-chip" data-q="How can I save more money in UAE?">Save more money</button>
+      <button class="chat-chip" data-q="Compare UAE savings accounts">Compare accounts</button>
+      <button class="chat-chip" data-q="What does Ashii do?">What is Ashii?</button>
+    </div>
+
+    <div class="chat-bar">
+      <input class="chat-inp" id="chatInp" type="text" placeholder="Ask me anything…" autocomplete="off" />
+      <button class="chat-go" id="chatSend" aria-label="Send">
+        <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    const fab   = document.getElementById('chatFab');
+    const box   = document.getElementById('chatBox');
+    const msgs  = document.getElementById('chatMsgs');
+    const chips = document.getElementById('chatChips');
+    const inp   = document.getElementById('chatInp');
+    const send  = document.getElementById('chatSend');
+
+    const answers = {
+      cashback: "For UAE cashback, <strong>Mashreq Cashback Card</strong> (5% dining, 2% general) and <strong>ADCB Cashback Titanium</strong> (up to 10% on categories) are the top picks right now.<br><br>Your best card depends on your spending mix — what do you spend most on?",
+      save:     "Three biggest wins for UAE residents:<br><br>1️⃣ <strong>Switch savings account</strong> — earn up to 4.5% AER instead of 1–2%<br>2️⃣ <strong>Optimise your credit card</strong> — wrong card = AED 1,200+/yr missed cashback<br>3️⃣ <strong>Cut hidden fees</strong> — maintenance, FX &amp; transfer fees add up fast",
+      compare:  "Top UAE savings accounts right now:<br><br>🥇 ADCB Active Saver — <strong style='color:var(--coral)'>4.50% AER</strong><br>🥈 FAB iSave — <strong>4.20% AER</strong><br>🥉 Mashreq Savings Plus — <strong>3.75% AER</strong><br><br>On AED 50K, the best vs worst = <strong style='color:var(--coral)'>AED 800/yr difference</strong>.",
+      ashii:    "Ashii is your smart UAE finance companion 🇦🇪<br><br>We connect to all <strong>12 major UAE banks</strong>, compare <strong>200+ financial products</strong>, and give you AI-powered advice tailored to your situation — completely <strong>free</strong>.<br><br>Currently in early access. <a href='#cta' style='color:var(--coral);font-weight:600;'>Join the waitlist →</a>",
+      default: [
+        "Great question! It depends on your salary and spending habits. Want me to run a personalised comparison for your situation?",
+        "Most UAE residents are surprised by what they're leaving on the table. Want to start with credit cards, savings accounts, or hidden fees?",
+        "I'd love to help with that! The best answer depends on your specific situation. Shall I walk you through a quick comparison?",
+        "Smart thinking. Shall I show you what products are best suited to your income level and spending patterns?"
+      ]
+    };
+
+    function getAnswer(text) {
+      const t = text.toLowerCase();
+      if (t.includes('cashback') || t.includes('credit card')) return answers.cashback;
+      if (t.includes('save') || t.includes('saving'))         return answers.save;
+      if (t.includes('compare') || t.includes('account') || t.includes('bank')) return answers.compare;
+      if (t.includes('ashii') || t.includes('what'))          return answers.ashii;
+      return answers.default[Math.floor(Math.random() * answers.default.length)];
+    }
+
+    function addMsg(html, who) {
+      const row = document.createElement('div');
+      row.className = 'msg-row ' + who;
+      row.innerHTML = who === 'bot'
+        ? `<div class="msg-av">a</div><div class="msg-bub">${html}</div>`
+        : `<div class="msg-bub">${html}</div>`;
+      msgs.appendChild(row);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    function typing() {
+      const row = document.createElement('div');
+      row.className = 'msg-row bot'; row.id = 'chatTyping';
+      row.innerHTML = `<div class="msg-av">a</div><div class="msg-bub"><div class="msg-dots"><span></span><span></span><span></span></div></div>`;
+      msgs.appendChild(row); msgs.scrollTop = msgs.scrollHeight;
+      return row;
+    }
+
+    function send_(text) {
+      if (!text.trim()) return;
+      addMsg(text, 'user');
+      inp.value = '';
+      chips.style.display = 'none';
+      const t = typing();
+      setTimeout(() => { t.remove(); addMsg(getAnswer(text), 'bot'); }, 750 + Math.random() * 500);
+    }
+
+    fab.addEventListener('click', () => {
+      const open = box.classList.toggle('is-open');
+      fab.classList.toggle('is-open', open);
+      const dot = fab.querySelector('.chat-fab-dot');
+      if (dot) dot.remove();
+      if (open) inp.focus();
+    });
+
+    send.addEventListener('click', () => send_(inp.value));
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') send_(inp.value); });
+    chips.querySelectorAll('.chat-chip').forEach(c =>
+      c.addEventListener('click', () => send_(c.dataset.q))
+    );
+  })();
+  </script>
+
+</body>
+</html>

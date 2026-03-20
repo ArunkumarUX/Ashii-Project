@@ -1,0 +1,12 @@
+{
+  "name": "ashii",
+  "version": "0.1.0",
+  "description": "Financial clarity for UAE residents",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve . -p 3000",
+    "start": "npx serve . -p 3000"
+  },
+  "keywords": ["finance", "UAE", "personal-finance", "fintech"],
+  "author": "Arunkumar Govindaswamy"
+}
