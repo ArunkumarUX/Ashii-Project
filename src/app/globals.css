@@ -46,6 +46,22 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Ashii design tokens */
+  --color-cream: #fbefe1;
+  --color-dark: #414143;
+  --color-peach: #ffbe98;
+  --color-teal: #62c4c5;
+  --color-light-teal: #b4dfd6;
+  --color-red: #ff6364;
+  --color-purple: #612a7b;
+  --color-light-purple: #ceb7e1;
+  --color-pink: #f9b4b7;
+  --color-tan: #e3b48a;
+  --color-dark-teal: #032e2e;
+  --color-teal-accent: #9ef5f5;
+  --color-deep-purple: #7c4f91;
+  --color-orange-red: #ef5025;
 }
 
 :root {
@@ -118,13 +134,35 @@
 }
 
 @layer base {
-  * {
+  *, *::before, *::after {
+    box-sizing: border-box;
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
+    scroll-behavior: smooth;
     @apply font-sans;
+  }
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-dark);
+    font-family: var(--font-open-sans), 'Open Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Nohemi', var(--font-open-sans), sans-serif;
+  }
+}
+
+/* Focus ring for accessibility */
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
