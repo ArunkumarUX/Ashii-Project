@@ -1,0 +1,3660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashii — Don't Guess. Know.</title>
+  <meta name="description" content="UAE's financial clarity platform. We compare 200+ financial products so you always get the best deal. Credit cards, loans, remittances and more." />
+  <meta property="og:title" content="Ashii — Don't Guess. Know." />
+  <meta property="og:description" content="Turning simple transactions into smart connections." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,700&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ============================================================
+       DESIGN TOKENS
+    ============================================================ */
+    :root {
+      --coral:       #FF2900;
+      --teal:        #005C5C;
+      --teal-deep:   #002929;
+      --ice:         #D9F8FA;
+      --purple:      #2D0A50;
+      --grape:       #622A7C;
+      --black:       #0E0D0F;
+      --white:       #FFFFFF;
+      --cream:       #FDFAF6;
+      --warm-grey:   #F5F4F1;
+      --ink:         #282729;
+      --muted:       #6B6B6B;
+
+      --container:   1200px;
+      --pad-h:       80px;
+      --section-pad: 120px;
+      --nav-h:       64px;
+
+      --radius-card: 24px;
+      --radius-pill: 999px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul, ol { list-style: none; }
+
+    /* ============================================================
+       TYPOGRAPHY UTILITIES
+    ============================================================ */
+    .t-display {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.0;
+    }
+
+    /* ============================================================
+       EYEBROW COMPONENT
+    ============================================================ */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.625rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .eyebrow--center {
+      justify-content: center;
+    }
+
+    .eyebrow--center::before {
+      display: none;
+    }
+
+    /* ============================================================
+       BUTTON COMPONENTS
+    ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: var(--radius-pill);
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.875rem;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-dark {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .btn-dark:hover {
+      background: #1a1a1f;
+      box-shadow: 0 8px 32px rgba(14, 13, 15, 0.28);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid rgba(40, 39, 41, 0.25);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ink);
+      background: rgba(40, 39, 41, 0.04);
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: var(--white);
+    }
+
+    .btn-purple:hover {
+      background: #3d1466;
+      box-shadow: 0 8px 32px rgba(45, 10, 80, 0.35);
+    }
+
+    .btn-ghost-purple {
+      background: transparent;
+      color: var(--purple);
+      border: 1.5px solid rgba(45, 10, 80, 0.3);
+    }
+
+    .btn-ghost-purple:hover {
+      border-color: var(--purple);
+      background: rgba(45, 10, 80, 0.06);
+    }
+
+    /* ============================================================
+       CONTAINER
+    ============================================================ */
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 var(--pad-h);
+    }
+
+    /* ============================================================
+       REVEAL ANIMATIONS
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-d1 { transition-delay: 0.08s; }
+    .reveal-d2 { transition-delay: 0.16s; }
+    .reveal-d3 { transition-delay: 0.24s; }
+    .reveal-d4 { transition-delay: 0.32s; }
+    .reveal-d5 { transition-delay: 0.42s; }
+
+    /* ============================================================
+       ① NAV
+    ============================================================ */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .nav.scrolled {
+      box-shadow: 0 2px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav__inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 var(--pad-h);
+    }
+
+    .nav__logo {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1.375rem;
+      color: var(--coral);
+      letter-spacing: -0.025em;
+      line-height: 1;
+    }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .nav__links a {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.8rem;
+      color: var(--ink);
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+
+    .nav__links a:hover { opacity: 1; }
+
+    .nav__cta {
+      padding: 10px 22px;
+      font-size: 0.8125rem;
+    }
+
+    /* ============================================================
+       ② HERO
+    ============================================================ */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 61.8fr 38.2fr;
+      padding-top: var(--nav-h);
+      background: rgba(255, 226, 226, 0.6);
+    }
+
+    .hero__left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 89px var(--pad-h) 89px calc(var(--pad-h) * 1.618);
+      position: relative;
+    }
+
+    .hero__eyebrow {
+      color: var(--coral);
+      margin-bottom: 28px;
+    }
+
+    .hero__headline {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero__hl-1 {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3.5rem, 7vw, 7.5rem);
+      letter-spacing: -0.04em;
+      line-height: 1.0;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+
+    .hero__hl-2 {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3.5rem, 7vw, 7.5rem);
+      letter-spacing: -0.04em;
+      line-height: 1.0;
+      color: var(--coral);
+      text-transform: uppercase;
+    }
+
+    .hero__typewriter {
+      margin-top: 28px;
+      max-width: 460px;
+    }
+
+    .hero__tw-label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 8px;
+    }
+
+    .hero__tw-text {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.65;
+      min-height: 3.3rem;
+    }
+
+    .hero__tw-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--coral);
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: tw-blink 0.75s step-end infinite;
+    }
+
+    @keyframes tw-blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    .hero__dontguess {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 28px;
+      max-width: 460px;
+    }
+
+    .hero__dg-line {
+      flex: 1;
+      height: 1.5px;
+      background: var(--coral);
+      opacity: 0.4;
+    }
+
+    .hero__dg-text {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--ink);
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+
+    .hero__dg-text em {
+      font-style: italic;
+      color: var(--coral);
+    }
+
+    .hero__cta-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero__ghost-link {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.875rem;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.65;
+      transition: opacity 0.2s, gap 0.2s;
+    }
+
+    .hero__ghost-link:hover {
+      opacity: 1;
+      gap: 10px;
+    }
+
+    .hero__proof {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 52px;
+    }
+
+    .hero__avatars {
+      display: flex;
+    }
+
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2.5px solid var(--white);
+      overflow: hidden;
+      margin-left: -9px;
+      background: var(--warm-grey);
+      flex-shrink: 0;
+    }
+
+    .avatar-circle:first-child { margin-left: 0; }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-circle--plus {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: #EDEBE8;
+    }
+
+    .hero__proof-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8125rem;
+      color: var(--ink);
+    }
+
+    .hero__proof-text strong { font-weight: 700; }
+
+    .hero__logo-lockup {
+      margin-bottom: 28px;
+    }
+
+    .hero__logo-large {
+      width: clamp(280px, 38vw, 520px);
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    /* A letter outer body — gentle float */
+    .logo-a-body {
+      transform-origin: 107px 180px;
+      animation: a-float 4s ease-in-out infinite;
+    }
+
+    /* A counter (cutout) — tracks with body */
+    .logo-a-counter {
+      transform-origin: 107px 180px;
+      animation: a-float 4s ease-in-out infinite;
+    }
+
+    /* Whole A group — slow pulse scale */
+    .logo-letter-a {
+      transform-origin: 107px 180px;
+      animation: a-pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes a-float {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    @keyframes a-pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.06); }
+    }
+
+    .hero__right {
+      position: relative;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .hero__woman-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      mix-blend-mode: multiply;
+    }
+
+    /* ============================================================
+       ②-B STORY CARDS (two sticky parallax cards)
+    ============================================================ */
+    .story-cards {
+      position: relative;
+      background: #0E0D0F;
+    }
+
+    /* Each card sticks while the next one scrolls over it */
+    .story-card {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #0E0D0F;
+      z-index: 1;
+    }
+
+    /* Card 2 sits on top of card 1 and parallaxes out */
+    .story-card--2 {
+      background: #F4BFC0;
+      box-shadow: 0 -32px 80px rgba(0,0,0,0.6);
+      z-index: 2;
+      will-change: transform;
+    }
+
+    /* Scroll room for the parallax-out phase */
+    .story-spacer {
+      height: 100vh;
+      background: #0E0D0F;
+      pointer-events: none;
+    }
+
+    /* Watermark ghost text in each card */
+    .sc__watermark {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: clamp(5rem, 14vw, 13rem);
+      text-transform: uppercase;
+      letter-spacing: -0.04em;
+      color: rgba(255,255,255,0.03);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Inner content area */
+    .sc__inner {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      width: 100%;
+      padding: 89px var(--pad-h);
+      display: flex;
+      flex-direction: column;
+      gap: 55px;
+    }
+
+    /* Card label (top accent) */
+    .sc__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s cubic-bezier(.16,1,.3,1), transform 0.6s cubic-bezier(.16,1,.3,1);
+    }
+    .sc__label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--coral);
+    }
+    .sc__label.sp-visible { opacity: 1; transform: translateY(0); }
+
+    /* Numbered lines in card 1 */
+    .sp__line {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 28px;
+      align-items: start;
+      opacity: 0;
+      transform: translateY(48px);
+      transition: opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1);
+    }
+
+    .sp__line.sp-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sp__num {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--coral);
+      padding-top: 6px;
+    }
+
+    .sp__text {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.4rem, 2.5vw, 2.25rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+
+    .sp__text strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Card 2 — big tagline */
+    .sp__tagline {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3.5rem, 9vw, 9rem);
+      text-transform: uppercase;
+      letter-spacing: -0.04em;
+      color: var(--coral);
+      line-height: 1;
+      opacity: 0;
+      transform: translateY(56px);
+      transition: opacity 1s cubic-bezier(.16,1,.3,1) 0.15s, transform 1s cubic-bezier(.16,1,.3,1) 0.15s;
+    }
+
+    .sp__tagline.sp-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sp__tagline em {
+      font-style: italic;
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #ffffff;
+    }
+
+    /* Card 2 — color overrides */
+    .story-card--2 .sc__watermark { color: rgba(109, 57, 129, 0.08); }
+    .story-card--2 .sc__label { color: #6D3981; }
+    .story-card--2 .sc__label::before { background: #6D3981; }
+    .story-card--2 .sp__tagline { color: #6D3981; }
+    .story-card--2 .sp__tagline em { color: #6D3981; }
+
+    /* Card 2 — centered layout (no chips) */
+    .story-card--2 .sc__inner {
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+      max-width: 700px;
+    }
+
+    /* Card 2 subtext */
+    .sc__sub {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+      font-weight: 300;
+      color: #000000;
+      letter-spacing: -0.01em;
+      line-height: 1.5;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(.16,1,.3,1) 0.4s, transform 0.8s cubic-bezier(.16,1,.3,1) 0.4s;
+    }
+    .sc__sub.sp-visible { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       ②-D PILL-EXPAND CARD SECTION
+    ============================================================ */
+    .pex-section {
+      height: 520vh;
+      background: #A6D8CF;
+    }
+
+    .pex-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    /* Subtle radial glow behind cards */
+    .pex-sticky::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(255,255,255,0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Section label */
+    .pex-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.625rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.38);
+      margin-bottom: 52px;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .pex-label.pex-show { opacity: 1; }
+
+    /* Scene holds all three cards */
+    .pex-scene {
+      position: relative;
+      width: 560px;
+      height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      contain: layout style;
+    }
+
+    /* ── CARD BASE ── */
+    .pex-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) translateZ(0);
+      overflow: hidden;
+      cursor: default;
+      will-change: transform, width, height, opacity;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: none;
+    }
+    /* Suppress any accidental transitions on inner layers too */
+    .pex-pill-inner, .pex-expanded {
+      transition: none;
+    }
+
+    /* Individual card colour themes */
+    #pexCard0 {
+      background: linear-gradient(150deg, #0C0B0E 0%, #181520 55%, #0E0C17 100%);
+      box-shadow: 0 2px 0 rgba(158,245,245,0.06) inset,
+                  0 32px 64px rgba(0,0,0,0.35),
+                  0 8px 24px rgba(0,0,0,0.2);
+    }
+    #pexCard1 {
+      background: linear-gradient(150deg, #100A0A 0%, #1E1010 55%, #130C0C 100%);
+      box-shadow: 0 2px 0 rgba(255,80,40,0.08) inset,
+                  0 32px 64px rgba(0,0,0,0.35),
+                  0 8px 24px rgba(0,0,0,0.2);
+    }
+    #pexCard2 {
+      background: linear-gradient(150deg, #0A090F 0%, #150F24 55%, #0E0B1C 100%);
+      box-shadow: 0 2px 0 rgba(160,108,200,0.08) inset,
+                  0 32px 64px rgba(0,0,0,0.35),
+                  0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    /* Top gloss line */
+    .pex-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 15%; right: 15%;
+      height: 1px;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      z-index: 2;
+    }
+    .pex-card--expanded::before { opacity: 1; }
+    #pexCard0::before { background: linear-gradient(90deg, transparent, rgba(158,245,245,0.5), transparent); }
+    #pexCard1::before { background: linear-gradient(90deg, transparent, rgba(255,100,60,0.5), transparent); }
+    #pexCard2::before { background: linear-gradient(90deg, transparent, rgba(160,108,200,0.5), transparent); }
+
+    /* Top glass sheen */
+    .pex-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 40%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.045) 0%, transparent 100%);
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    /* ── ASHII CORE PILL (coral, always a pill) ── */
+    .pex-ashii-pill {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: auto;
+      height: 64px;
+      padding: 0 28px;
+      transform: translate(-50%, -50%) scale(1) translateZ(0);
+      background: #FF2900;
+      border-radius: 100px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      will-change: transform, opacity;
+      box-shadow: 0 6px 28px rgba(255,41,0,0.45), 0 2px 8px rgba(255,41,0,0.25);
+      z-index: 4;
+      white-space: nowrap;
+    }
+    .pex-ashii-logo {
+      display: block;
+      height: 26px;
+      width: auto;
+      flex-shrink: 0;
+    }
+    .pex-ashii-divider {
+      display: block;
+      width: 1px;
+      height: 22px;
+      background: rgba(255,255,255,0.3);
+      flex-shrink: 0;
+    }
+    .pex-ashii-core-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+    }
+
+    /* Pill inner — visible in collapsed state */
+    .pex-pill-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .pex-pill-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    #pexCard0 .pex-pill-dot { background: rgba(158,245,245,0.6); }
+    #pexCard1 .pex-pill-dot { background: rgba(255,100,60,0.6); }
+    #pexCard2 .pex-pill-dot { background: rgba(160,108,200,0.6); }
+
+    .pex-pill-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: rgba(255,255,255,0.65);
+      white-space: nowrap;
+    }
+
+    /* ── EXPANDED CARD CONTENT ── */
+    .pex-expanded {
+      position: absolute;
+      inset: 0;
+      padding: 32px 36px 28px;
+      display: grid;
+      grid-template-rows: auto 1fr auto auto;
+      gap: 16px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Row 1 — number + badge */
+    .pex-exp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pex-exp-num {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.22);
+    }
+
+    .pex-exp-badge {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.35);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Row 2 — title block */
+    .pex-exp-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .pex-exp-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: #ffffff;
+    }
+
+    .pex-exp-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 300;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.45);
+      max-width: 320px;
+    }
+
+    /* Row 3 — divider */
+    .pex-exp-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    /* Row 4 — stat + accent icon */
+    .pex-exp-foot {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .pex-exp-stat { display: flex; flex-direction: column; gap: 4px; }
+
+    .pex-exp-stat-val {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 2rem;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      color: #ffffff;
+    }
+    .pex-exp-stat-lbl {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* Accent icon circle */
+    .pex-exp-circle {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pex-exp-circle svg {
+      width: 20px; height: 20px;
+      fill: none;
+      stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+    }
+    #pexCard0 .pex-exp-circle svg { stroke: rgba(158,245,245,0.7); }
+    #pexCard1 .pex-exp-circle svg { stroke: rgba(255,100,60,0.7); }
+    #pexCard2 .pex-exp-circle svg { stroke: rgba(160,108,200,0.7); }
+
+    /* Accent stat value colour per card */
+    #pexCard0 .pex-exp-stat-val { color: rgba(158,245,245,0.92); }
+    #pexCard1 .pex-exp-stat-val { color: rgba(255,110,70,0.92); }
+    #pexCard2 .pex-exp-stat-val { color: rgba(180,130,220,0.92); }
+
+    /* Scroll hint */
+    .pex-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 1;
+      transition: opacity 0.6s ease;
+    }
+    .pex-hint.pex-hide { opacity: 0; }
+    .pex-hint__text {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.625rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.35);
+    }
+    .pex-hint__arrow {
+      width: 20px; height: 20px;
+      animation: pexBounce 1.6s cubic-bezier(.37,0,.63,1) infinite;
+    }
+    @keyframes pexBounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(6px); }
+    }
+
+    /* ============================================================
+       ③ TICKER / MARQUEE
+    ============================================================ */
+    .ticker {
+      height: 48px;
+      background: var(--black);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .ticker__track {
+      display: flex;
+      width: max-content;
+      animation: marquee 30s linear infinite;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .ticker__unit {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral);
+      white-space: nowrap;
+      padding-right: 0;
+    }
+
+    .ticker__dot {
+      display: inline-block;
+      margin: 0 20px;
+      opacity: 0.4;
+    }
+
+    /* ============================================================
+       ④ THE PROBLEM
+    ============================================================ */
+    .problem {
+      background: var(--black);
+      padding: var(--section-pad) 0;
+    }
+
+    .problem__eyebrow {
+      color: var(--coral);
+      margin-bottom: 32px;
+    }
+
+    .problem__headline {
+      font-size: clamp(3rem, 5.5vw, 5.5rem);
+      color: var(--white);
+      margin-bottom: 64px;
+      max-width: 820px;
+    }
+
+    .problem__hl-accent {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--coral);
+    }
+
+    .problem__stats {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      overflow: hidden;
+      margin-bottom: 48px;
+    }
+
+    .problem__stat {
+      padding: 48px 40px;
+      position: relative;
+    }
+
+    .problem__stat + .problem__stat::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 20%;
+      height: 60%;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .problem__stat-num {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.25rem, 3.5vw, 3.25rem);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .problem__stat-label {
+      font-size: 0.8125rem;
+      color: rgba(255, 255, 255, 0.42);
+      line-height: 1.55;
+    }
+
+    .problem__pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.8125rem;
+    }
+
+    .pill--solid-coral  { background: var(--coral);                      color: var(--white); }
+    .pill--tint-coral   { background: rgba(255, 41, 0, 0.14);            color: #FF6A4D;      border: 1px solid rgba(255, 41, 0, 0.2); }
+    .pill--tint-white   { background: rgba(255, 255, 255, 0.07);         color: rgba(255,255,255,0.58); border: 1px solid rgba(255,255,255,0.1); }
+
+    /* ============================================================
+       ⑤ BRAND MOMENT
+    ============================================================ */
+    .brand-moment {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 600px;
+    }
+
+    .brand-moment__img-wrap {
+      overflow: hidden;
+    }
+
+    .brand-moment__img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .brand-moment__content {
+      background: var(--ice);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 100px var(--pad-h);
+    }
+
+    .brand-moment__eyebrow {
+      color: var(--teal-deep);
+      margin-bottom: 32px;
+    }
+
+    .brand-moment__headline {
+      font-size: clamp(3.5rem, 5.5vw, 6rem);
+      color: var(--teal-deep);
+      margin-bottom: 32px;
+    }
+
+    .brand-moment__hl-accent {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--coral);
+    }
+
+    .brand-moment__body {
+      font-size: 1rem;
+      color: rgba(0, 41, 41, 0.62);
+      max-width: 380px;
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       ⑥ VISION
+    ============================================================ */
+    .vision {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 580px;
+    }
+
+    .vision__content {
+      background: #160428;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 100px var(--pad-h);
+    }
+
+    .vision__eyebrow {
+      color: rgba(255, 255, 255, 0.38);
+      margin-bottom: 32px;
+    }
+
+    .vision__quote {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(3.5rem, 5.5vw, 6rem);
+      color: var(--white);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 32px;
+      max-width: 460px;
+      font-style: normal;
+    }
+
+    .vision__hl-accent {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--coral);
+    }
+
+    .vision__attr {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.45);
+      line-height: 1.7;
+      max-width: 380px;
+    }
+
+    .vision__img-wrap {
+      overflow: hidden;
+    }
+
+    .vision__img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ============================================================
+       ⑦ FEATURES
+    ============================================================ */
+    .features {
+      background: var(--warm-grey);
+      padding: var(--section-pad) 0;
+    }
+
+    .features__header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .features__header .eyebrow {
+      color: var(--coral);
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .features__header .eyebrow::before { display: none; }
+
+    .features__headline {
+      font-size: clamp(2.25rem, 4vw, 4rem);
+      color: var(--ink);
+    }
+
+    /* Bento Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 16px;
+    }
+
+    .bc {
+      border-radius: var(--radius-card);
+      padding: 52px 48px;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.3s ease;
+    }
+
+    .bc:hover { transform: translateY(-4px); }
+
+    /* Card A — wide teal, 2 cols */
+    .bc-a {
+      grid-column: span 2;
+      background: linear-gradient(145deg, #002929, #005C5C);
+      box-shadow: 0 20px 60px rgba(0, 41, 41, 0.32);
+      min-height: 320px;
+    }
+
+    .bc-a:hover { box-shadow: 0 28px 80px rgba(0, 41, 41, 0.45); }
+
+    /* Card B — tall coral, 2 rows */
+    .bc-b {
+      grid-column: 3;
+      grid-row: span 2;
+      background: linear-gradient(160deg, #C41A00, #FF5020);
+      box-shadow: 0 20px 60px rgba(196, 26, 0, 0.38);
+      min-height: 660px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bc-b:hover { box-shadow: 0 28px 80px rgba(196, 26, 0, 0.5); }
+
+    /* Card C — square white */
+    .bc-c {
+      grid-column: 1;
+      background: var(--cream);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.055);
+      min-height: 320px;
+    }
+
+    /* Card D — square purple */
+    .bc-d {
+      grid-column: 2;
+      background: linear-gradient(150deg, #160428, #2D0A50);
+      box-shadow: 0 20px 60px rgba(22, 4, 40, 0.38);
+      min-height: 320px;
+    }
+
+    .bc-d:hover { box-shadow: 0 28px 80px rgba(22, 4, 40, 0.5); }
+
+    /* Card internals */
+    .bc__eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.625rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .bc__title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+
+    .bc__body {
+      font-size: 0.875rem;
+      line-height: 1.6;
+      opacity: 0.68;
+      max-width: 340px;
+    }
+
+    /* Teal card colors */
+    .bc-a .bc__eyebrow { color: rgba(217, 248, 250, 0.55); }
+    .bc-a .bc__title   { color: var(--ice); }
+    .bc-a .bc__body    { color: var(--ice); }
+
+    /* Coral card colors */
+    .bc-b .bc__eyebrow { color: rgba(255, 255, 255, 0.55); }
+    .bc-b .bc__title   { color: var(--white); }
+    .bc-b .bc__body    { color: var(--white); }
+
+    /* White card colors */
+    .bc-c .bc__eyebrow { color: var(--muted); }
+    .bc-c .bc__title   { color: var(--ink); }
+    .bc-c .bc__body    { color: var(--muted); }
+
+    /* Purple card colors */
+    .bc-d .bc__eyebrow { color: rgba(217, 248, 250, 0.4); }
+    .bc-d .bc__title   { color: var(--white); }
+    .bc-d .bc__body    { color: rgba(255, 255, 255, 0.58); }
+
+    /* Compare Panel */
+    .compare-panel {
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(217, 248, 250, 0.07);
+      border: 1px solid rgba(217, 248, 250, 0.1);
+      border-radius: 12px;
+      padding: 14px 20px;
+      gap: 12px;
+    }
+
+    .cr--best {
+      background: rgba(217, 248, 250, 0.14);
+      border-color: rgba(217, 248, 250, 0.2);
+    }
+
+    .cr__left {}
+
+    .cr__bank {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.8125rem;
+      color: var(--ice);
+    }
+
+    .cr__detail {
+      font-size: 0.7rem;
+      color: rgba(217, 248, 250, 0.45);
+    }
+
+    .cr__right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .cr__rate {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: #7FFFD4;
+    }
+
+    .cr__badge {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(127, 255, 212, 0.18);
+      color: #7FFFD4;
+    }
+
+    /* Chat UI */
+    .chat-ui {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .bubble {
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      max-width: 92%;
+    }
+
+    .bubble--user {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      align-self: flex-end;
+      border-bottom-right-radius: 5px;
+    }
+
+    .bubble--ai {
+      background: rgba(14, 13, 15, 0.22);
+      color: rgba(255, 255, 255, 0.88);
+      align-self: flex-start;
+      border-bottom-left-radius: 5px;
+    }
+
+    .bubble--ai strong { color: var(--white); font-weight: 700; }
+
+    .chat-input-row {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 10px 16px;
+    }
+
+    .chat-input-row__text {
+      flex: 1;
+      font-size: 0.8125rem;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .chat-input-row__send {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Stat big */
+    .stat-big-num {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.25rem, 3.5vw, 3.25rem);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--ink);
+      margin-top: 28px;
+    }
+
+    .stat-big-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Spend bars */
+    .spend-bars {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .sbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sbar__label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      width: 80px;
+      flex-shrink: 0;
+    }
+
+    .sbar__track {
+      flex: 1;
+      height: 5px;
+      background: rgba(40, 39, 41, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .sbar__fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .sbar__fill--coral  { background: var(--coral); }
+    .sbar__fill--teal   { background: var(--teal); }
+    .sbar__fill--grape  { background: var(--grape); }
+
+    .sbar__val {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.7rem;
+      color: var(--ink);
+      width: 60px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* Goal bars */
+    .goal-bars {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .gbar { display: flex; flex-direction: column; gap: 6px; }
+
+    .gbar__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .gbar__name {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .gbar__pct {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .gbar__track {
+      height: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .gbar__fill { height: 100%; border-radius: 999px; }
+    .gbar__fill--grape { background: #C882FF; }
+    .gbar__fill--coral { background: var(--coral); }
+    .gbar__fill--ice   { background: var(--ice); }
+
+    /* ============================================================
+       ⑧ HOW IT WORKS
+    ============================================================ */
+    .how {
+      background: var(--white);
+      padding: var(--section-pad) 0;
+    }
+
+    .how__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: start;
+    }
+
+    .how__eyebrow {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .how__headline {
+      font-size: clamp(2.75rem, 5vw, 5rem);
+      color: var(--ink);
+    }
+
+    .how__hl-accent {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--coral);
+    }
+
+    .how__steps {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step {
+      padding: 28px 0;
+      border-top: 1px solid rgba(40, 39, 41, 0.1);
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .step:last-child {
+      border-bottom: 1px solid rgba(40, 39, 41, 0.1);
+    }
+
+    .step__num {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      color: var(--coral);
+      padding-top: 3px;
+    }
+
+    .step__title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .step__body {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .how__strip {
+      margin-top: 80px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .how__strip img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+
+    /* ============================================================
+       ⑨ COMING SOON
+    ============================================================ */
+    .coming {
+      background: var(--white);
+      padding: var(--section-pad) 0;
+    }
+
+    .coming__header {
+      margin-bottom: 48px;
+    }
+
+    .coming__eyebrow {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .coming__headline {
+      font-size: clamp(2rem, 3.5vw, 3.5rem);
+      color: var(--ink);
+    }
+
+    .coming__sub {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-top: 12px;
+      max-width: 420px;
+    }
+
+    .cb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 14px;
+    }
+
+    .cb {
+      border-radius: 28px;
+      padding: 48px 40px;
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cb:hover { transform: translateY(-3px); }
+
+    /* Decorative bubbles */
+    .cb__bubble {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .cb-1 {
+      grid-column: 1;
+      grid-row: span 2;
+      background: var(--black);
+      min-height: 540px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cb-1 .cb__bubble--a {
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, rgba(98,42,124,0.55) 0%, transparent 70%);
+      bottom: -60px; right: -60px;
+    }
+    .cb-1 .cb__bubble--b {
+      width: 140px; height: 140px;
+      background: radial-gradient(circle, rgba(255,41,0,0.25) 0%, transparent 70%);
+      top: 30px; right: 20px;
+    }
+
+    .cb-2 {
+      grid-column: 2;
+      background: linear-gradient(140deg, #FF4500, #FF7A00);
+      min-height: 260px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cb-2 .cb__bubble--a {
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, transparent 65%);
+      bottom: -50px; left: -40px;
+    }
+    .cb-2 .cb__bubble--b {
+      width: 100px; height: 100px;
+      background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 65%);
+      top: -20px; right: 40px;
+    }
+
+    .cb-3 {
+      grid-column: 3;
+      grid-row: span 2;
+      background: var(--cream);
+      border: 1px solid rgba(40, 39, 41, 0.07);
+      min-height: 540px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cb-3 .cb__bubble--a {
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(0,92,92,0.12) 0%, transparent 65%);
+      bottom: -80px; right: -80px;
+    }
+    .cb-3 .cb__bubble--b {
+      width: 120px; height: 120px;
+      background: radial-gradient(circle, rgba(217,248,250,0.8) 0%, transparent 65%);
+      top: 40px; left: -30px;
+    }
+
+    .cb-4 {
+      grid-column: 2;
+      background: linear-gradient(145deg, #160428, #622A7C);
+      min-height: 260px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cb-4 .cb__bubble--a {
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(200,130,255,0.30) 0%, transparent 65%);
+      top: -60px; right: -50px;
+    }
+    .cb-4 .cb__bubble--b {
+      width: 110px; height: 110px;
+      background: radial-gradient(circle, rgba(255,41,0,0.20) 0%, transparent 65%);
+      bottom: -20px; left: 30px;
+    }
+
+    .soon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.625rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .soon-badge--dk {
+      background: rgba(255, 255, 255, 0.07);
+      color: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .soon-badge--lt {
+      background: rgba(40, 39, 41, 0.06);
+      color: var(--muted);
+      border: 1px solid rgba(40, 39, 41, 0.1);
+    }
+
+    .soon-badge--wt {
+      background: rgba(255, 255, 255, 0.22);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .soon-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: blink 1.8s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.65); }
+    }
+
+    .cb__title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.25rem, 2vw, 1.75rem);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .cb__body {
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    .cb-1 .cb__title  { color: var(--white); }
+    .cb-1 .cb__body   { color: rgba(255,255,255,0.42); max-width: 260px; }
+
+    .cb-2 .cb__title  { color: var(--white); }
+    .cb-2 .cb__body   { color: rgba(255,255,255,0.72); }
+
+    .cb-3 .cb__title  { color: var(--ink); }
+    .cb-3 .cb__body   { color: var(--muted); max-width: 260px; }
+
+    .cb-4 .cb__title  { color: var(--white); }
+    .cb-4 .cb__body   { color: rgba(255,255,255,0.52); }
+
+    .cb__icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: auto;
+    }
+
+    .cb__icon--dk { background: rgba(255,255,255,0.07); }
+    .cb__icon--lt { background: rgba(40,39,41,0.06);    }
+
+    /* ============================================================
+       ⑩ CTA
+    ============================================================ */
+    .cta {
+      background: #EDE0F7;
+      padding: var(--section-pad) 0;
+    }
+
+    .cta__inner {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cta__eyebrow {
+      color: var(--coral);
+      margin-bottom: 28px;
+    }
+
+    .cta__headline {
+      font-size: clamp(4.5rem, 10vw, 10rem);
+      color: var(--purple);
+      letter-spacing: -0.05em;
+      line-height: 0.92;
+      margin-bottom: 28px;
+    }
+
+    .cta__body {
+      font-size: 1.0625rem;
+      color: rgba(45, 10, 80, 0.58);
+      max-width: 400px;
+      line-height: 1.65;
+      margin-bottom: 44px;
+    }
+
+    .cta__buttons {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .cta__note {
+      margin-top: 22px;
+      font-size: 0.75rem;
+      color: rgba(45, 10, 80, 0.38);
+      letter-spacing: 0.02em;
+    }
+
+    /* ============================================================
+       ⑪ FOOTER
+    ============================================================ */
+    .footer {
+      background: var(--black);
+      padding: 80px 0 48px;
+    }
+
+    .footer__wordmark {
+      text-align: center;
+      margin-bottom: 60px;
+      overflow: hidden;
+    }
+
+    .footer__wm-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: clamp(5rem, 15vw, 15rem);
+      color: var(--coral);
+      letter-spacing: -0.065em;
+      line-height: 0.82;
+      user-select: none;
+    }
+
+    .footer__nav {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+    }
+
+    .footer__nav a {
+      font-size: 0.8125rem;
+      color: rgba(255, 255, 255, 0.38);
+      transition: color 0.2s;
+    }
+
+    .footer__nav a:hover { color: rgba(255, 255, 255, 0.78); }
+
+    .footer__bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer__copy {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.22);
+    }
+
+    .footer__tagline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 0.875rem;
+      color: rgba(255, 41, 0, 0.48);
+    }
+
+    /* ============================================================
+       RESPONSIVE — 768px
+    ============================================================ */
+    @media (max-width: 768px) {
+      :root {
+        --pad-h:       24px;
+        --section-pad: 80px;
+      }
+
+      .nav__links { display: none; }
+      .nav__cta   { padding: 9px 18px; font-size: 0.75rem; }
+
+      /* Hero */
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero__left {
+        padding: 56px var(--pad-h);
+        order: 1;
+      }
+
+      .hero__right {
+        height: 380px;
+        order: 2;
+      }
+
+      /* Splits */
+      .brand-moment,
+      .vision {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-moment__img-wrap { height: 340px; }
+      .vision__img-wrap       { height: 300px; order: -1; }
+
+      .brand-moment__content,
+      .vision__content {
+        padding: 72px var(--pad-h);
+      }
+
+      /* Bento */
+      .bento {
+        grid-template-columns: 1fr;
+      }
+
+      .bc-a { grid-column: 1; }
+      .bc-b { grid-column: 1; grid-row: auto; min-height: 480px; }
+      .bc-c { grid-column: 1; }
+      .bc-d { grid-column: 1; }
+      .bc   { padding: 40px 32px; }
+
+      /* How */
+      .how__grid { grid-template-columns: 1fr; gap: 48px; }
+
+      /* Problem stats */
+      .problem__stats {
+        grid-template-columns: 1fr;
+        border-radius: 16px;
+      }
+
+      .problem__stat + .problem__stat::before {
+        top: 0; left: 20%; width: 60%; height: 1px;
+      }
+
+      /* Coming soon */
+      .cb-grid { grid-template-columns: 1fr; }
+      .cb-1, .cb-3 { grid-row: auto; min-height: 360px; }
+
+      /* Footer */
+      .footer__bottom { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .hero__cta-row { flex-direction: column; align-items: flex-start; }
+
+      .cta__buttons { flex-direction: column; width: 100%; }
+      .cta__buttons .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ① NAV ---------------------------------------------------- -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="/" class="nav__logo" aria-label="Ashii — home">ashii</a>
+
+      <ul class="nav__links" role="list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#coming-soon">Coming Soon</a></li>
+      </ul>
+
+      <a href="#early-access" class="btn btn-dark nav__cta">Get early access</a>
+    </div>
+  </nav>
+
+  <!-- ② HERO --------------------------------------------------- -->
+  <section class="hero" aria-labelledby="hero-h1">
+    <div class="hero__left">
+
+
+      <h1 class="hero__headline" id="hero-h1">
+        <span class="hero__hl-1 reveal reveal-d1">Make smarter</span>
+        <span class="hero__hl-2 reveal reveal-d2">money decisions.</span>
+      </h1>
+
+      <div class="hero__cta-row reveal reveal-d3">
+        <a href="#early-access" class="btn btn-dark">Get early access</a>
+        <a href="#how" class="hero__ghost-link">Watch how it works <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="hero__proof reveal reveal-d4">
+        <div class="hero__avatars" role="img" aria-label="Members who joined Ashii">
+          <div class="avatar-circle">
+            <img src="public/assets/images/hero_brand_asian_woman.png" alt="" />
+          </div>
+          <div class="avatar-circle">
+            <img src="public/assets/images/hero_brand_man.png" alt="" />
+          </div>
+          <div class="avatar-circle">
+            <img src="public/assets/images/hero_brand_woman.png" alt="" />
+          </div>
+          <div class="avatar-circle avatar-circle--plus" aria-hidden="true">2k+</div>
+        </div>
+        <p class="hero__proof-text"><strong>2,500+</strong> UAE residents joined</p>
+      </div>
+
+    </div>
+
+    <div class="hero__right" aria-hidden="true">
+      <img
+        class="hero__woman-img"
+        src="public/assets/images/hero_brand_woman_transparent.png"
+        alt=""
+        role="presentation"
+      />
+    </div>
+
+  </section>
+
+  <!-- ②-B STORY CARDS -------------------------------------- -->
+  <div class="story-cards" aria-label="About Ashii">
+
+    <!-- Card 1 — the paragraph -->
+    <div class="story-card story-card--1">
+      <div class="sc__watermark" aria-hidden="true">Ashii</div>
+      <div class="sc__inner">
+        <span class="sc__label" data-sp>What we do</span>
+        <div class="sp__line" data-sp>
+          <span class="sp__num">01</span>
+          <p class="sp__text">Ashii is your <strong>financial companion</strong> for life in the UAE.</p>
+        </div>
+        <div class="sp__line" data-sp>
+          <span class="sp__num">02</span>
+          <p class="sp__text">It helps you understand your money and choose better financial options with <strong>clear, unbiased financial advice</strong> built for everyday life.</p>
+        </div>
+        <div class="sp__line" data-sp>
+          <span class="sp__num">03</span>
+          <p class="sp__text">Whether you're exploring the <strong>best credit card in UAE</strong>, comparing loans, or managing your personal finances better — we're here.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 — Don't Guess. Know. (parallaxes up on scroll) -->
+    <div class="story-card story-card--2" id="dgkCard">
+      <div class="sc__watermark" aria-hidden="true">Know.</div>
+      <div class="sc__inner">
+        <span class="sc__label" data-sp>Our promise</span>
+        <p class="sp__tagline" data-sp>Don't Guess.<br><em>Know.</em></p>
+        <p class="sc__sub" data-sp>Stop second-guessing your financial choices.<br>Ashii gives you clarity — in minutes.</p>
+      </div>
+    </div>
+
+    <!-- Spacer gives scroll budget for the card-2 parallax-out phase -->
+    <div class="story-spacer" aria-hidden="true"></div>
+
+  </div>
+
+  <!-- ②-D PILL-EXPAND CARDS ------------------------------------ -->
+  <section class="pex-section" id="pexSection" aria-label="What Ashii does">
+    <div class="pex-sticky">
+
+      <div class="pex-label" id="pexLabel">What Ashii does</div>
+
+      <div class="pex-scene" id="pexScene">
+
+        <!-- Ashii core pill — always coral, never expands -->
+        <div class="pex-ashii-pill" id="pexAshiiPill">
+          <svg class="pex-ashii-logo" height="28" viewBox="0 0 799 284" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M174.108 97.5368C195.593 117.879 210.133 142.255 211.888 172.298C211.998 179.129 211.988 185.949 211.929 192.78C211.923 195.26 211.918 197.74 211.912 200.295C211.893 206.829 211.858 213.362 211.813 219.895C211.772 226.586 211.754 233.277 211.734 239.968C211.691 253.052 211.622 266.136 211.54 279.22C195.781 279.22 180.023 279.22 163.786 279.22C163.786 275.299 163.786 271.378 163.786 267.339C162.127 268.151 160.468 268.962 158.758 269.798C131.208 282.926 103.775 288.852 73.6264 279.297C44.6085 268.132 26.0883 252.405 10.5767 225.755C-1.06574 198.602 -4.11319 168.54 6.59726 140.606C7.32825 138.697 8.05925 136.788 8.81241 134.82C21.0927 106.988 42.9467 89.9417 70.6796 78.5995C105.443 65.3562 146.295 73.5733 174.108 97.5368Z" fill="white"/>
+            <path d="M454.965 0C470.794 0 486.623 0 502.932 0C503.592 27.6628 504.251 55.3255 504.931 83.8264C511.527 81.1921 518.122 78.5579 524.917 75.8431C541.731 72.4848 558.576 72.15 574.885 77.8392C577.621 78.7231 577.621 78.7231 580.416 79.6242C604.369 88.3132 622.004 104.721 632.843 127.736C641.881 148.538 641.13 170.634 641.033 192.929C641.033 195.47 641.027 198.012 641.022 200.63C641.016 207.317 640.995 214.003 640.973 220.69C640.957 227.541 640.946 234.392 640.935 241.243C640.914 254.635 640.881 268.026 640.838 281.418C625.009 281.418 609.181 281.418 592.871 281.418C592.849 277.693 592.833 273.967 592.812 270.129C592.741 257.773 592.633 245.418 592.503 233.062C592.422 225.576 592.357 218.091 592.33 210.605C592.298 203.37 592.228 196.137 592.136 188.903C592.103 186.153 592.087 183.403 592.087 180.653C592.066 162.891 591.406 149.583 579.389 135.673C578.27 134.782 577.156 133.893 576.01 132.975C574.896 132.054 573.788 131.133 572.642 130.184C561.198 122.723 550.18 122.579 536.909 123.744C522.855 127.487 514.275 137.078 506.784 149.155C504.368 155.057 504.369 159.94 504.294 166.314C504.254 168.871 504.214 171.428 504.173 174.062C504.15 176.843 504.126 179.624 504.103 182.404C504.066 185.257 504.027 188.109 503.986 190.961C503.884 198.456 503.804 205.95 503.73 213.444C503.65 221.097 503.548 228.75 503.447 236.402C503.254 251.407 503.087 266.413 502.932 281.418C487.103 281.418 471.274 281.418 454.965 281.418C454.965 188.55 454.965 95.6821 454.965 0Z" fill="white"/>
+            <path d="M134.744 127.657C149.871 135.979 159.413 149.424 164.841 165.658C166.52 184.041 165.124 197.669 154.905 213.201C153.798 214.999 152.691 216.797 151.551 218.649C137.059 232.703 121.891 237.72 102.092 237.522C86.1316 236.234 71.988 229.295 61.4978 217.163C53.6 205.221 49.2846 195.315 49.2011 180.887C49.1729 178.688 49.1448 176.49 49.1157 174.225C50.1058 159.99 56.3665 148.675 65.4728 137.925C86.0435 120.922 109.924 116.106 134.744 127.657Z" fill="rgba(255,255,255,0.65)"/>
+            <path d="M354.392 160.072C367.279 162.217 379.335 165.486 391.674 169.717C405.244 174.205 419.028 178.024 432.771 181.957C437.276 198.385 431.017 216.62 423.35 231.323C407.608 257.335 385.768 273.012 356.402 281.435C326.779 288.483 298.712 279.879 271.242 269.249C269.938 268.744 268.633 268.241 267.289 267.721C258.18 264.029 258.18 264.029 255.918 259.55C257.379 259.378 258.84 259.206 260.345 259.029C289.799 254.954 313.911 243.316 333.032 220.435C346.035 201.944 350.913 181.918 354.392 160.072Z" fill="white"/>
+            <path d="M371.25 78.6541C373.765 79.3361 373.765 79.3361 376.33 80.032C388.727 83.4184 399.721 88.5002 411.02 94.5954C411.02 95.2525 411.02 95.9101 411.02 96.5877C409.143 96.8804 407.267 97.1735 405.334 97.4748C376.181 102.579 351.014 113.215 333.329 138.293C321.977 156.998 317.064 174.792 313.584 196.218C297.33 193.366 281.663 188.977 265.861 184.263C263.423 183.554 260.985 182.845 258.473 182.114C256.154 181.426 253.834 180.738 251.444 180.028C249.342 179.407 247.24 178.785 245.075 178.145C240.01 176.292 240.01 176.292 236.033 172.307C232.866 153.785 239.541 134.856 249.207 119.254C266.84 94.9134 287.992 80.0785 317.421 73.6107C336.534 70.6865 353.004 72.7323 371.25 78.6541Z" fill="white"/>
+            <path d="M749.66 77.4551C765.867 77.4551 782.074 77.4551 798.773 77.4551C798.773 144.763 798.773 212.071 798.773 281.419C782.566 281.419 766.359 281.419 749.66 281.419C749.66 214.111 749.66 146.803 749.66 77.4551Z" fill="white"/>
+            <path d="M672.106 77.4551C687.464 77.4551 702.817 77.4551 718.64 77.4551C718.64 144.763 718.64 212.071 718.64 281.419C703.282 281.419 687.929 281.419 672.106 281.419C672.106 214.111 672.106 146.803 672.106 77.4551Z" fill="white"/>
+          </svg>
+          <span class="pex-ashii-divider"></span>
+          <span class="pex-ashii-core-label">Core</span>
+        </div>
+
+        <!-- Card 0 — Personalised Recommendations -->
+        <div class="pex-card" id="pexCard0">
+          <div class="pex-pill-inner">
+            <div class="pex-pill-dot"></div>
+            <span class="pex-pill-text">Personalised Recommendations</span>
+          </div>
+          <div class="pex-expanded" id="pexExp0">
+            <div class="pex-exp-top">
+              <span class="pex-exp-num">01 / 03</span>
+              <span class="pex-exp-badge">For You</span>
+            </div>
+            <div class="pex-exp-body">
+              <div class="pex-exp-title">Personalised<br>Recommendations</div>
+              <div class="pex-exp-desc">Ashii learns your income, goals, and lifestyle to surface only what truly fits — no noise, no generic lists.</div>
+            </div>
+            <div class="pex-exp-divider"></div>
+            <div class="pex-exp-foot">
+              <div class="pex-exp-stat">
+                <span class="pex-exp-stat-val">100%</span>
+                <span class="pex-exp-stat-lbl">Tailored for you</span>
+              </div>
+              <div class="pex-exp-circle">
+                <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 1 1 0 10A5 5 0 0 1 12 2z"/><path d="M4 20c0-2.67 2.67-4 8-4s8 1.33 8 4"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 1 — Smart Comparisons -->
+        <div class="pex-card" id="pexCard1">
+          <div class="pex-pill-inner">
+            <div class="pex-pill-dot"></div>
+            <span class="pex-pill-text">Smart Comparisons</span>
+          </div>
+          <div class="pex-expanded" id="pexExp1">
+            <div class="pex-exp-top">
+              <span class="pex-exp-num">02 / 03</span>
+              <span class="pex-exp-badge">200+ Products</span>
+            </div>
+            <div class="pex-exp-body">
+              <div class="pex-exp-title">Smart<br>Comparisons</div>
+              <div class="pex-exp-desc">200+ credit cards, loans, and savings accounts ranked side-by-side. See the best option in seconds — no jargon.</div>
+            </div>
+            <div class="pex-exp-divider"></div>
+            <div class="pex-exp-foot">
+              <div class="pex-exp-stat">
+                <span class="pex-exp-stat-val">200+</span>
+                <span class="pex-exp-stat-lbl">Products ranked</span>
+              </div>
+              <div class="pex-exp-circle">
+                <svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 — Real-time Financial Insights -->
+        <div class="pex-card" id="pexCard2">
+          <div class="pex-pill-inner">
+            <div class="pex-pill-dot"></div>
+            <span class="pex-pill-text">Real-time Financial Insights</span>
+          </div>
+          <div class="pex-expanded" id="pexExp2">
+            <div class="pex-exp-top">
+              <span class="pex-exp-num">03 / 03</span>
+              <span class="pex-exp-badge">AI-Powered</span>
+            </div>
+            <div class="pex-exp-body">
+              <div class="pex-exp-title">Real-time Financial<br>Insights</div>
+              <div class="pex-exp-desc">Live rates, AI analysis, and up-to-the-minute offers. Make confident decisions powered by data — not guesswork.</div>
+            </div>
+            <div class="pex-exp-divider"></div>
+            <div class="pex-exp-foot">
+              <div class="pex-exp-stat">
+                <span class="pex-exp-stat-val">Live</span>
+                <span class="pex-exp-stat-lbl">Always current</span>
+              </div>
+              <div class="pex-exp-circle">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pex-hint" id="pexHint">
+        <span class="pex-hint__text">Scroll to explore</span>
+        <svg class="pex-hint__arrow" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ③ TICKER ------------------------------------------------- -->
+  <div class="ticker" aria-hidden="true" role="presentation">
+    <div class="ticker__track">
+      <span class="ticker__unit">
+        Credit Cards <span class="ticker__dot">·</span>
+        Personal Loans <span class="ticker__dot">·</span>
+        Remittances <span class="ticker__dot">·</span>
+        Savings Accounts <span class="ticker__dot">·</span>
+        Auto Loans <span class="ticker__dot">·</span>
+        UAE <span class="ticker__dot">·</span>
+        AED 4,080 Saved <span class="ticker__dot">·</span>
+        200+ Products <span class="ticker__dot">·</span>
+        3 Minutes <span class="ticker__dot">·</span>
+        Don't Guess. Know. <span class="ticker__dot" style="margin-right:64px">·</span>
+      </span>
+      <span class="ticker__unit" aria-hidden="true">
+        Credit Cards <span class="ticker__dot">·</span>
+        Personal Loans <span class="ticker__dot">·</span>
+        Remittances <span class="ticker__dot">·</span>
+        Savings Accounts <span class="ticker__dot">·</span>
+        Auto Loans <span class="ticker__dot">·</span>
+        UAE <span class="ticker__dot">·</span>
+        AED 4,080 Saved <span class="ticker__dot">·</span>
+        200+ Products <span class="ticker__dot">·</span>
+        3 Minutes <span class="ticker__dot">·</span>
+        Don't Guess. Know. <span class="ticker__dot" style="margin-right:64px">·</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- ④ THE PROBLEM -------------------------------------------- -->
+  <section class="problem" id="about" aria-labelledby="problem-h2">
+    <div class="container">
+
+      <span class="eyebrow problem__eyebrow reveal">The problem</span>
+
+      <h2 class="t-display problem__headline reveal reveal-d1" id="problem-h2">
+        Millions overpaying.<br>
+        <span class="problem__hl-accent">Every year.</span>
+      </h2>
+
+      <div class="problem__stats reveal reveal-d2" role="list">
+        <div class="problem__stat" role="listitem">
+          <div class="problem__stat-num" data-count="4080" data-prefix="AED ">AED 4,080</div>
+          <div class="problem__stat-label">lost per person, per year<br>to bad financial choices</div>
+        </div>
+        <div class="problem__stat" role="listitem">
+          <div class="problem__stat-num" data-count="200" data-suffix="+">200+</div>
+          <div class="problem__stat-label">financial products<br>in the UAE alone</div>
+        </div>
+        <div class="problem__stat" role="listitem">
+          <div class="problem__stat-num">3 mins</div>
+          <div class="problem__stat-label">to find your<br>best option with Ashii</div>
+        </div>
+      </div>
+
+      <div class="problem__pills reveal reveal-d3" role="list" aria-label="Financial product categories">
+        <span class="pill pill--solid-coral" role="listitem">Credit Cards</span>
+        <span class="pill pill--tint-coral"  role="listitem">Personal Loans</span>
+        <span class="pill pill--tint-white"  role="listitem">Remittances</span>
+        <span class="pill pill--tint-white"  role="listitem">Hidden Fees?</span>
+        <span class="pill pill--tint-coral"  role="listitem">Savings</span>
+        <span class="pill pill--tint-white"  role="listitem">Auto Loans</span>
+        <span class="pill pill--tint-coral"  role="listitem">Home Finance</span>
+        <span class="pill pill--tint-white"  role="listitem">Insurance</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑤ BRAND MOMENT ------------------------------------------ -->
+  <section class="brand-moment" aria-labelledby="bm-h2">
+    <div class="brand-moment__img-wrap">
+      <img
+        src="public/assets/story/our-belief.svg"
+        alt="Our belief — Ashii brand moment"
+        loading="lazy"
+      />
+    </div>
+
+    <div class="brand-moment__content">
+      <span class="eyebrow brand-moment__eyebrow reveal">Our belief</span>
+
+      <h2 class="t-display brand-moment__headline reveal reveal-d1" id="bm-h2">
+        Don't<br>
+        Guess.<br>
+        <span class="brand-moment__hl-accent">Know.</span>
+      </h2>
+
+      <p class="brand-moment__body reveal reveal-d2">
+        Every person in the UAE deserves the clarity that financial experts
+        have. Not someday. Right now.
+      </p>
+    </div>
+  </section>
+
+  <!-- ⑥ VISION ------------------------------------------------- -->
+  <section class="vision" aria-labelledby="vision-h2">
+    <div class="vision__content">
+      <span class="eyebrow vision__eyebrow reveal">Our mission</span>
+
+      <h2 class="vision__quote reveal reveal-d1" id="vision-h2">
+        Turning<br>
+        simple<br>
+        transactions<br>
+        into smart<br>
+        <span class="vision__hl-accent">connections.</span>
+      </h2>
+
+      <p class="vision__attr reveal reveal-d2">
+        Every financial move in the UAE deserves clarity — not confusion.
+      </p>
+    </div>
+
+    <div class="vision__img-wrap">
+      <img
+        src="public/assets/story/our-mission.svg"
+        alt="Ashii our mission"
+        loading="lazy"
+      />
+    </div>
+  </section>
+
+  <!-- ⑦ FEATURES ---------------------------------------------- -->
+  <section class="features" id="features" aria-labelledby="features-h2">
+    <div class="container">
+
+      <header class="features__header reveal">
+        <span class="eyebrow eyebrow--center" style="color:var(--coral)">What Ashii does</span>
+        <h2 class="t-display features__headline" id="features-h2">
+          Your money.<br>Finally working for you.
+        </h2>
+      </header>
+
+      <div class="bento" role="list">
+
+        <!-- Card A: Smart Comparison -->
+        <article class="bc bc-a reveal" role="listitem" aria-labelledby="bca-h">
+          <div class="bc__eyebrow">Smart Comparison</div>
+          <h3 class="bc__title" id="bca-h">Compare everything.<br>Miss nothing.</h3>
+          <p class="bc__body">200+ financial products across the UAE's top banks — side by side, in seconds.</p>
+
+          <div class="compare-panel" role="table" aria-label="Credit card comparison">
+            <div class="cr cr--best" role="row">
+              <div class="cr__left">
+                <div class="cr__bank">Emirates NBD</div>
+                <div class="cr__detail">Cashback Platinum</div>
+              </div>
+              <div class="cr__right">
+                <span class="cr__rate">1.99% p.a.</span>
+                <span class="cr__badge">Best</span>
+              </div>
+            </div>
+            <div class="cr" role="row">
+              <div class="cr__left">
+                <div class="cr__bank">ADCB</div>
+                <div class="cr__detail">Touchpoints Infinite</div>
+              </div>
+              <div class="cr__right">
+                <span class="cr__rate">2.75% p.a.</span>
+              </div>
+            </div>
+            <div class="cr" role="row">
+              <div class="cr__left">
+                <div class="cr__bank">FAB</div>
+                <div class="cr__detail">Signature Rewards</div>
+              </div>
+              <div class="cr__right">
+                <span class="cr__rate">3.25% p.a.</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card B: Ask Ashii -->
+        <article class="bc bc-b reveal reveal-d1" role="listitem" aria-labelledby="bcb-h">
+          <div class="bc__eyebrow">AI-Powered</div>
+          <h3 class="bc__title" id="bcb-h">Ask Ashii.<br>Get answers.</h3>
+          <p class="bc__body">Ask anything about UAE finance. Get personalised answers instantly.</p>
+
+          <div class="chat-ui" role="log" aria-label="Ashii AI chat demo">
+            <div class="bubble bubble--user">
+              Best credit card for travel miles in UAE?
+            </div>
+            <div class="bubble bubble--ai">
+              Based on your profile, the <strong>Emirates NBD Skywards Infinite</strong> earns 3 miles per AED 1 spent — saving you <strong>AED 640/year</strong> vs your current card.
+            </div>
+            <div class="bubble bubble--user">
+              What's the annual fee?
+            </div>
+            <div class="bubble bubble--ai">
+              AED 1,500/year. But the <strong>welcome bonus alone</strong> covers 2 years of fees.
+            </div>
+          </div>
+
+          <div class="chat-input-row" aria-label="Type your question">
+            <span class="chat-input-row__text">Ask about any financial product…</span>
+            <div class="chat-input-row__send" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                <path d="M1 5.5H10M10 5.5L6.5 2M10 5.5L6.5 9" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card C: Savings stat -->
+        <article class="bc bc-c reveal reveal-d2" role="listitem" aria-labelledby="bcc-h">
+          <div class="bc__eyebrow">Real Savings</div>
+          <h3 class="bc__title" id="bcc-h">You're leaving money behind.</h3>
+
+          <div class="stat-big-num" data-count="4080" data-prefix="AED ">AED 4,080</div>
+          <div class="stat-big-label">average annual loss per UAE resident</div>
+
+          <div class="spend-bars" aria-label="Where savings are lost">
+            <div class="sbar">
+              <span class="sbar__label">Credit Cards</span>
+              <div class="sbar__track">
+                <div class="sbar__fill sbar__fill--coral" style="width:78%"></div>
+              </div>
+              <span class="sbar__val">AED 1,840</span>
+            </div>
+            <div class="sbar">
+              <span class="sbar__label">Loans</span>
+              <div class="sbar__track">
+                <div class="sbar__fill sbar__fill--teal" style="width:55%"></div>
+              </div>
+              <span class="sbar__val">AED 1,320</span>
+            </div>
+            <div class="sbar">
+              <span class="sbar__label">Remittances</span>
+              <div class="sbar__track">
+                <div class="sbar__fill sbar__fill--grape" style="width:38%"></div>
+              </div>
+              <span class="sbar__val">AED 920</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card D: Goal stat -->
+        <article class="bc bc-d reveal reveal-d3" role="listitem" aria-labelledby="bcd-h">
+          <div class="bc__eyebrow">Financial Health</div>
+          <h3 class="bc__title" id="bcd-h">68% of UAE<br>residents could<br>save more.</h3>
+          <p class="bc__body">With better products. Not better salaries.</p>
+
+          <div class="goal-bars" aria-label="Financial optimisation breakdown">
+            <div class="gbar">
+              <div class="gbar__header">
+                <span class="gbar__name">Emergency Fund</span>
+                <span class="gbar__pct">84%</span>
+              </div>
+              <div class="gbar__track">
+                <div class="gbar__fill gbar__fill--grape" style="width:84%"></div>
+              </div>
+            </div>
+            <div class="gbar">
+              <div class="gbar__header">
+                <span class="gbar__name">Remittance Savings</span>
+                <span class="gbar__pct">62%</span>
+              </div>
+              <div class="gbar__track">
+                <div class="gbar__fill gbar__fill--coral" style="width:62%"></div>
+              </div>
+            </div>
+            <div class="gbar">
+              <div class="gbar__header">
+                <span class="gbar__name">Loan Optimised</span>
+                <span class="gbar__pct">41%</span>
+              </div>
+              <div class="gbar__track">
+                <div class="gbar__fill gbar__fill--ice" style="width:41%"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ HOW IT WORKS ------------------------------------------ -->
+  <section class="how" id="how" aria-labelledby="how-h2">
+    <div class="container">
+
+      <div class="how__grid">
+        <div class="how__left">
+          <span class="eyebrow how__eyebrow reveal">How it works</span>
+          <h2 class="t-display how__headline reveal reveal-d1" id="how-h2">
+            Clear in<br>
+            <span class="how__hl-accent">3 steps.</span>
+          </h2>
+        </div>
+
+        <ol class="how__steps">
+          <li class="step reveal">
+            <span class="step__num" aria-label="Step 1">01</span>
+            <div>
+              <h3 class="step__title">Browse</h3>
+              <p class="step__body">Explore the UAE's most complete financial product library — credit cards, loans, remittances, savings. Filtered to what matters for you.</p>
+            </div>
+          </li>
+          <li class="step reveal reveal-d1">
+            <span class="step__num" aria-label="Step 2">02</span>
+            <div>
+              <h3 class="step__title">Compare</h3>
+              <p class="step__body">Side-by-side comparisons with real numbers. Fees, rates, rewards — no fine print surprises. Our AI highlights your best match.</p>
+            </div>
+          </li>
+          <li class="step reveal reveal-d2">
+            <span class="step__num" aria-label="Step 3">03</span>
+            <div>
+              <h3 class="step__title">Decide</h3>
+              <p class="step__body">Apply with confidence. Know exactly what you're getting before you sign. Ashii stays with you — tracking, alerting, optimising.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="how__strip reveal">
+        <img
+          src="public/assets/story/photography-style.png"
+          alt="Diverse UAE community using Ashii"
+          loading="lazy"
+        />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑨ COMING SOON ------------------------------------------- -->
+  <section class="coming" id="coming-soon" aria-labelledby="coming-h2">
+    <div class="container">
+
+      <header class="coming__header">
+        <span class="eyebrow coming__eyebrow reveal">What's next</span>
+        <h2 class="t-display coming__headline reveal reveal-d1" id="coming-h2">
+          The future<br>of UAE finance.
+        </h2>
+        <p class="coming__sub reveal reveal-d2">
+          We're building tools that don't exist yet. Be first.
+        </p>
+      </header>
+
+      <div class="cb-grid" role="list">
+
+        <article class="cb cb-1 reveal" role="listitem" aria-labelledby="cb1-h">
+          <div class="cb__bubble cb__bubble--a" aria-hidden="true"></div>
+          <div class="cb__bubble cb__bubble--b" aria-hidden="true"></div>
+          <span class="soon-badge soon-badge--dk">
+            <span class="soon-dot"></span>Coming soon
+          </span>
+          <h3 class="cb__title" id="cb1-h">Personalised<br>Recommendations</h3>
+          <p class="cb__body">Products chosen for your exact financial profile. Not generic lists — recommendations that actually know you.</p>
+          <div class="cb__icon cb__icon--dk" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="cb cb-2 reveal reveal-d1" role="listitem" aria-labelledby="cb2-h">
+          <div class="cb__bubble cb__bubble--a" aria-hidden="true"></div>
+          <div class="cb__bubble cb__bubble--b" aria-hidden="true"></div>
+          <span class="soon-badge soon-badge--wt">
+            <span class="soon-dot"></span>Coming soon
+          </span>
+          <h3 class="cb__title" id="cb2-h">AI Financial<br>Advisor</h3>
+          <p class="cb__body">Always-on. Expert-level clarity in seconds. Ask anything about UAE finance.</p>
+        </article>
+
+        <article class="cb cb-3 reveal reveal-d2" role="listitem" aria-labelledby="cb3-h">
+          <div class="cb__bubble cb__bubble--a" aria-hidden="true"></div>
+          <div class="cb__bubble cb__bubble--b" aria-hidden="true"></div>
+          <span class="soon-badge soon-badge--lt">
+            <span class="soon-dot"></span>Coming soon
+          </span>
+          <h3 class="cb__title" id="cb3-h">Your complete<br>financial life</h3>
+          <p class="cb__body">One dashboard. All your UAE accounts, cards, and loans — tracked, optimised, and working harder for you.</p>
+          <div class="cb__icon cb__icon--lt" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="cb cb-4 reveal reveal-d1" role="listitem" aria-labelledby="cb4-h">
+          <div class="cb__bubble cb__bubble--a" aria-hidden="true"></div>
+          <div class="cb__bubble cb__bubble--b" aria-hidden="true"></div>
+          <span class="soon-badge soon-badge--dk">
+            <span class="soon-dot"></span>Coming soon
+          </span>
+          <h3 class="cb__title" id="cb4-h">Real-time Insights</h3>
+          <p class="cb__body">Rate changes, new products, better deals. Ashii alerts you the moment opportunity appears.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑩ CTA --------------------------------------------------- -->
+  <section class="cta" id="early-access" aria-labelledby="cta-h2">
+    <div class="container">
+      <div class="cta__inner">
+        <span class="eyebrow eyebrow--center cta__eyebrow reveal">Early access</span>
+        <h2 class="t-display cta__headline reveal reveal-d1" id="cta-h2">Be first.</h2>
+        <p class="cta__body reveal reveal-d2">
+          Join 2,500+ UAE residents who are done overpaying.
+          Ashii launches soon — early access members get more.
+        </p>
+        <div class="cta__buttons reveal reveal-d3">
+          <a href="#" class="btn btn-purple">Get early access</a>
+          <a href="#features" class="btn btn-ghost-purple">See features</a>
+        </div>
+        <p class="cta__note reveal reveal-d4">No credit card. No commitment. Just clarity.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑪ FOOTER ----------------------------------------------- -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+
+      <div class="footer__wordmark" aria-hidden="true">
+        <span class="footer__wm-text">ashii</span>
+      </div>
+
+      <nav class="footer__nav" aria-label="Footer links">
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#coming-soon">Coming Soon</a>
+        <a href="#early-access">Early Access</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </nav>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; 2025 Ashii. All rights reserved. UAE Financial Comparison Platform.</p>
+        <span class="footer__tagline">Don't Guess. Know.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT ----------------------------------------------- -->
+  <script>
+    // ── Story cards scroll-reveal ────────────────────────────────
+    ;(function () {
+      var items = document.querySelectorAll('[data-sp]');
+      if (!items.length) return;
+
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('sp-visible'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.25, rootMargin: '0px 0px -60px 0px' });
+
+        var cards = document.querySelectorAll('.story-card');
+        cards.forEach(function (card) {
+          card.querySelectorAll('[data-sp]').forEach(function (el, i) {
+            el.style.transitionDelay = (i * 0.18) + 's';
+            io.observe(el);
+          });
+        });
+      } else {
+        items.forEach(function (el) { el.classList.add('sp-visible'); });
+      }
+    }());
+
+    // ── Don't Guess card parallax-out on scroll ──────────────────
+    ;(function () {
+      var storyEl = document.querySelector('.story-cards');
+      var card2   = document.getElementById('dgkCard');
+      if (!storyEl || !card2) return;
+
+      var rafId = null;
+
+      function update() {
+        rafId = null;
+        var vh      = window.innerHeight;
+        var sRect   = storyEl.getBoundingClientRect();
+        // How many px we have scrolled INTO the story-cards section
+        var scrolled = -sRect.top;
+
+        // card2.offsetTop ≈ first card's height (100vh).
+        // Parallax starts exactly when card 2 becomes fully sticky (covers card 1).
+        // The .story-spacer gives us one full viewport of scroll room for this phase.
+        var start = card2.offsetTop;          // px into section where card 2 sticks
+        var range = vh;                        // px of scroll room (= spacer height)
+
+        var pRaw = Math.max(0, Math.min(1, (scrolled - start) / range));
+
+        // easeInOutCubic — smooth acceleration in, silky deceleration out
+        var p = pRaw < 0.5
+          ? 4 * pRaw * pRaw * pRaw
+          : 1 - Math.pow(-2 * pRaw + 2, 3) / 2;
+
+        // Move card 2 up to 58vh upward, revealing card 1 content beneath
+        card2.style.transform = 'translateY(' + (-p * 58) + 'vh)';
+      }
+
+      function onScroll() {
+        if (!rafId) { rafId = requestAnimationFrame(update); }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      update();
+    }());
+
+    // ── Pill-expand card animation ───────────────────────────────
+    ;(function () {
+      var section = document.getElementById('pexSection');
+      var label   = document.getElementById('pexLabel');
+      var hint    = document.getElementById('pexHint');
+      if (!section) return;
+
+      var ashiiPill = document.getElementById('pexAshiiPill');
+      var cards = [0,1,2].map(function(i){ return document.getElementById('pexCard'+i); });
+      var exps  = [0,1,2].map(function(i){ return document.getElementById('pexExp'+i);  });
+      var pills = cards.map(function(c){ return c ? c.querySelector('.pex-pill-inner') : null; });
+
+      // ── Easing ─────────────────────────────────────────────────
+      // easeInOutQuart: premium deceleration — fast start, silky settle
+      function ease(t) { return t < 0.5 ? 8*t*t*t*t : 1 - Math.pow(-2*t+2, 4)/2; }
+      function clamp(v,lo,hi){ return Math.min(hi, Math.max(lo, v)); }
+      function mix(a,b,t)    { return a + (b - a) * t; }
+      function ph(p,s,e)     { return clamp((p - s) / (e - s), 0, 1); }
+
+      // ── Dimensions ─────────────────────────────────────────────
+      var P = { w:300, h:52,  r:100 };   // pill
+      var E = { w:520, h:360, r:24  };   // expanded
+      var GAP = 16;
+
+      // ── Phases ─────────────────────────────────────────────────
+      // p=0.00–0.10  Ashii pill shrinks + fades out
+      // p=0.08–0.14  Feature pills fade in (overlap with Ashii exit)
+      // p=0.14–0.40  Card 0 expands → dwells
+      // p=0.40–0.56  Card 0 collapses ┐ simultaneous handoff
+      //              Card 1 expands   ┘
+      // p=0.56–0.68  Card 1 dwells
+      // p=0.68–0.82  Card 1 collapses ┐ simultaneous handoff
+      //              Card 2 expands   ┘
+      // p=0.82–0.92  Card 2 dwells
+      // p=0.92–1.00  Card 2 collapses → exit
+      var PH = [
+        { ex:[0.14,0.28], co:[0.40,0.56] },
+        { ex:[0.40,0.56], co:[0.68,0.82] },
+        { ex:[0.68,0.82], co:[0.92,1.00] }
+      ];
+
+      // Expansion value 0→1→0 per card (easeInOutQuart on each phase)
+      function ev(i, p) {
+        var exT = ease(ph(p, PH[i].ex[0], PH[i].ex[1]));
+        var coT = ease(ph(p, PH[i].co[0], PH[i].co[1]));
+        return Math.max(0, exT - coT);
+      }
+
+      function ch(i,p){ return mix(P.h, E.h, ev(i,p)); }
+      function cw(i,p){ return mix(P.w, E.w, ev(i,p)); }
+      function cr(i,p){ return mix(P.r, E.r, ev(i,p)); }
+
+      // ── Y positions — derived from real heights each frame ──────
+      function computeYs(p) {
+        var h   = [ch(0,p), ch(1,p), ch(2,p)];
+        var evs = [ev(0,p), ev(1,p), ev(2,p)];
+
+        var pos = [0, 0, 0];
+        pos[1] = pos[0] + h[0]/2 + GAP + h[1]/2;
+        pos[2] = pos[1] + h[1]/2 + GAP + h[2]/2;
+
+        var totalEv = evs[0] + evs[1] + evs[2];
+        var wCenter = pos[1];
+        if (totalEv > 0.001) {
+          wCenter = (pos[0]*evs[0] + pos[1]*evs[1] + pos[2]*evs[2]) / totalEv;
+        }
+        var center = mix(pos[1], wCenter, clamp(totalEv, 0, 1));
+        return [pos[0]-center, pos[1]-center, pos[2]-center];
+      }
+
+      // ── rAF-throttled render ────────────────────────────────────
+      var ticking = false;
+
+      function update() {
+        ticking = false;
+        var rect  = section.getBoundingClientRect();
+        var total = section.offsetHeight - window.innerHeight;
+        if (total <= 0) return;
+        var p = clamp(-rect.top / total, 0, 1);
+
+        if (label) label.classList.toggle('pex-show', p > 0.12);
+        if (hint)  hint.classList.toggle('pex-hide',  p > 0.03);
+
+        var ys = computeYs(p);
+
+        // Exit fade — last 3% of the section
+        var exitOp = p > 0.97 ? (1 - p) / 0.03 : 1;
+
+        // ── Ashii core pill ────────────────────────────────────────
+        // Scales from 1→0 and fades 1→0 as you begin scrolling.
+        // easeInOutQuart makes it start quickly then dissolve softly.
+        // Reverse scroll brings it back identically.
+        if (ashiiPill) {
+          var at      = clamp(p / 0.10, 0, 1);
+          var ae      = ease(at);
+          // scale 1→0, Y drifts 0→-18px upward as it exits
+          var aScale  = 1 - ae;
+          var aDriftY = ae * -18;
+          var aOp     = (1 - ae) * exitOp;
+          ashiiPill.style.transform =
+            'translate(-50%, calc(-50% + ' + aDriftY.toFixed(2) + 'px)) scale(' + aScale.toFixed(4) + ') translateZ(0)';
+          ashiiPill.style.opacity = aOp.toFixed(3);
+        }
+
+        // ── Feature cards ──────────────────────────────────────────
+        // Fade in p=0.08→0.14. Each card also rises 14px into position
+        // as it enters, preventing a flat pop-in.
+        var feRaw    = clamp((p - 0.08) / 0.06, 0, 1);
+        var feEased  = ease(feRaw);
+
+        cards.forEach(function(card, i) {
+          if (!card) return;
+
+          var e  = ev(i, p);
+          var w  = cw(i, p);
+          var h  = ch(i, p);
+          var r  = cr(i, p);
+          var ty = ys[i];
+
+          // Entrance: cards arrive from 14px below their final position
+          var entranceOffsetY = (1 - feEased) * 14;
+
+          // Pill text fades out in first 28% of expansion
+          var pillOp = clamp(1 - e * 3.6, 0, 1);
+          // Expanded content fades in after 52% expansion
+          var expOp  = clamp((e - 0.52) / 0.38, 0, 1);
+
+          card.style.width        = w.toFixed(2) + 'px';
+          card.style.height       = h.toFixed(2) + 'px';
+          card.style.borderRadius = r.toFixed(2) + 'px';
+          card.style.transform    =
+            'translate(-50%, calc(-50% + ' + (ty + entranceOffsetY).toFixed(2) + 'px)) translateZ(0)';
+          card.style.opacity      = clamp(feEased * exitOp, 0, 1).toFixed(3);
+
+          card.classList.toggle('pex-card--expanded', e > 0.5);
+
+          if (pills[i]) pills[i].style.opacity = pillOp.toFixed(3);
+          if (exps[i])  exps[i].style.opacity  = expOp.toFixed(3);
+        });
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          requestAnimationFrame(update);
+          ticking = true;
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      update();
+    }());
+
+    // Hero typewriter
+    ;(function () {
+      var el = document.getElementById('heroTwText');
+      if (!el) return;
+      var phrases = [
+        'Your financial companion for life in the UAE.',
+        'Clear, unbiased advice built for everyday life in the UAE.',
+        'Exploring the best credit card in UAE? We help you choose.',
+        'Compare loans, manage personal finances — with confidence.',
+        'Ashii helps you move from guessing to knowing.'
+      ];
+      var pi = 0, ci = 0, deleting = false, pause = 0;
+      function tick() {
+        if (pause > 0) { pause--; setTimeout(tick, 60); return; }
+        var phrase = phrases[pi];
+        if (!deleting) {
+          el.textContent = phrase.slice(0, ++ci);
+          if (ci === phrase.length) { deleting = true; pause = 28; }
+          setTimeout(tick, 42);
+        } else {
+          el.textContent = phrase.slice(0, --ci);
+          if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; pause = 8; }
+          setTimeout(tick, 22);
+        }
+      }
+      setTimeout(tick, 1200);
+    }());
+
+    // Nav: scroll shadow
+    ;(function () {
+      var nav = document.getElementById('nav');
+      window.addEventListener('scroll', function () {
+        nav.classList.toggle('scrolled', window.scrollY > 20);
+      }, { passive: true });
+    }());
+
+    // Reveal on scroll
+    ;(function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!els.length || !('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+
+      els.forEach(function (el) { io.observe(el); });
+    }());
+
+    // Counter animation
+    ;(function () {
+      var counters = document.querySelectorAll('[data-count]');
+      if (!counters.length || !('IntersectionObserver' in window)) return;
+
+      function fmt(n) {
+        return n.toLocaleString('en-AE');
+      }
+
+      function animate(el) {
+        var target   = parseInt(el.dataset.count, 10);
+        var prefix   = el.dataset.prefix  || '';
+        var suffix   = el.dataset.suffix  || '';
+        var duration = 1600;
+        var startTs  = null;
+
+        function ease(t) { return 1 - Math.pow(1 - t, 3); }
+
+        function tick(ts) {
+          if (!startTs) startTs = ts;
+          var p = Math.min((ts - startTs) / duration, 1);
+          el.textContent = prefix + fmt(Math.round(ease(p) * target)) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            animate(entry.target);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      counters.forEach(function (el) { io.observe(el); });
+    }());
+  </script>
+
+
+  <!-- ══════════════════════════════════════════════
+       ASHII AI CHATBOT WIDGET
+  ══════════════════════════════════════════════ -->
+  <style>
+    .cw {
+      position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+      font-family: 'Inter', sans-serif;
+      animation: cwAppear .55s cubic-bezier(.22,1,.36,1) 3.5s both;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+    }
+    .cw__label {
+      background: #055C5C; color: #FFFFFF;
+      font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: .82rem;
+      letter-spacing: -.01em;
+      padding: 5px 12px; border-radius: 20px;
+      box-shadow: 0 4px 14px rgba(5,92,92,.35);
+      white-space: nowrap; pointer-events: none;
+    }
+    .cw__label.hidden { display: none; }
+    @keyframes cwAppear {
+      from { opacity:0; transform:scale(.65) translateY(24px); }
+      to   { opacity:1; transform:scale(1)  translateY(0); }
+    }
+    .cw__btn {
+      width: 58px; height: 58px; border-radius: 50%; border: none; cursor: pointer;
+      background: #FF2900;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 28px rgba(255,41,0,.45);
+      transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s;
+      position: relative;
+    }
+    .cw__btn:hover { transform: scale(1.10); box-shadow: 0 14px 40px rgba(255,41,0,.55); }
+    .cw__btn svg { width: 28px; height: 28px; }
+    .cw__badge {
+      position: absolute; top: 1px; right: 1px;
+      width: 19px; height: 19px; border-radius: 50%;
+      background: #FFFFFF; color: #FF2900;
+      font-size: .58rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid #FF2900;
+      animation: badgePop 2.2s ease-in-out infinite;
+    }
+    @keyframes badgePop { 0%,100%{transform:scale(1)} 50%{transform:scale(1.2)} }
+    .cw__panel {
+      position: absolute; bottom: 70px; right: 0; width: 360px;
+      background: #EBF9FA; border-radius: 22px;
+      box-shadow: 0 28px 70px rgba(5,92,92,.28), 0 4px 16px rgba(0,0,0,.10);
+      overflow: hidden; transform-origin: bottom right;
+      transform: scale(.88) translateY(18px); opacity: 0; pointer-events: none;
+      transition: transform .4s cubic-bezier(.22,1,.36,1), opacity .3s ease;
+      display: flex; flex-direction: column;
+    }
+    .cw__panel.open { transform: scale(1) translateY(0); opacity: 1; pointer-events: all; }
+    .cw__head {
+      background: #055C5C; padding: 16px 18px;
+      display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+    }
+    .cw__head-info { display: flex; align-items: center; gap: 11px; }
+    .cw__avatar {
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+      background: #FF2900; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; padding: 6px;
+    }
+    .cw__avatar svg { width: 100%; height: auto; display: block; }
+    .cw__head-name { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: .92rem; color: #F2EDE3; letter-spacing: -.015em; }
+    .cw__head-sub  { font-size: .68rem; color: rgba(255,255,255,.55); margin-top: 1px; }
+    .cw__close {
+      width: 28px; height: 28px; border-radius: 50%; border: none; cursor: pointer;
+      background: rgba(255,255,255,.08); color: rgba(242,237,227,.55);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; line-height: 1; transition: background .2s, color .2s;
+    }
+    .cw__close:hover { background: rgba(255,255,255,.15); color: #F2EDE3; }
+    .cw__status {
+      background: rgba(5,92,92,.06); border-bottom: 1px solid rgba(5,92,92,.08);
+      padding: 5px 18px; font-size: .62rem; color: rgba(5,92,92,.65);
+      letter-spacing: .09em; text-transform: uppercase; flex-shrink: 0;
+    }
+    .cw__status::before {
+      content: ''; display: inline-block; width: 6px; height: 6px;
+      border-radius: 50%; background: #055C5C; margin-right: 6px;
+      vertical-align: middle; animation: statusBlink 2s ease-in-out infinite;
+    }
+    @keyframes statusBlink { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .cw__msgs {
+      padding: 16px 14px 8px; flex: 1;
+      max-height: 320px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 9px; scroll-behavior: smooth;
+    }
+    .cw__msgs::-webkit-scrollbar { width: 3px; }
+    .cw__msgs::-webkit-scrollbar-thumb { background: rgba(5,92,92,.18); border-radius: 3px; }
+    .cm { display: flex; gap: 7px; align-items: flex-end;
+      animation: cmIn .38s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes cmIn { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+    .cm__av {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      background: #055C5C; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; padding: 5px; min-width: 28px;
+    }
+    .cm__av svg { width: 100%; height: auto; display: block; }
+    .cm__bub {
+      background: #055C5C; color: #F2EDE3; padding: 10px 14px;
+      border-radius: 4px 16px 16px 16px;
+      font-size: .815rem; line-height: 1.55; max-width: 83%;
+    }
+    .cm--user { flex-direction: row-reverse; }
+    .cm--user .cm__bub { background: #FF2900; color: #FFFFFF; border-radius: 16px 4px 16px 16px; }
+    .cw__info {
+      background: #D9F8FA; border: 1px solid rgba(5,92,92,.12);
+      border-radius: 14px; padding: 13px 15px; margin-left: 31px;
+      font-size: .79rem; line-height: 1.6; color: #282729;
+      animation: cmIn .38s cubic-bezier(.22,1,.36,1) both;
+    }
+    .cw__info strong { display:block; font-family:'Fraunces',Georgia,serif; font-size:.85rem; color:#055C5C; margin-bottom:5px; }
+    .cw__info ul { list-style:none; padding:0; margin:6px 0 0; }
+    .cw__info ul li { padding:2px 0 2px 14px; position:relative; font-size:.77rem; }
+    .cw__info ul li::before { content:'→'; position:absolute; left:0; color:#FF2900; font-size:.7rem; }
+    .cw__poll {
+      background: #D9F8FA; border: 1px solid rgba(5,92,92,.10);
+      border-radius: 14px; padding: 13px 15px; margin-left: 31px;
+      animation: cmIn .38s cubic-bezier(.22,1,.36,1) both;
+    }
+    .cw__poll-title { font-family:'Fraunces',Georgia,serif; font-size:.82rem; font-weight:700; color:#282729; margin-bottom:10px; }
+    .cw__poll-opt {
+      position:relative; padding:8px 10px; border-radius:9px; cursor:pointer;
+      border:1px solid rgba(5,92,92,.15); background:white; margin-bottom:6px;
+      font-size:.77rem; color:#282729; overflow:hidden; transition:border-color .2s;
+    }
+    .cw__poll-opt:hover { border-color:#055C5C; }
+    .cw__poll-bar { position:absolute; left:0; top:0; bottom:0; width:0; background:rgba(5,92,92,.08); border-radius:9px; transition:width 1.1s cubic-bezier(.22,1,.36,1); z-index:0; }
+    .cw__poll-lbl { position:relative; z-index:1; }
+    .cw__poll-pct { position:relative; z-index:1; float:right; font-weight:600; color:#055C5C; display:none; }
+    .cw__quiz {
+      background: #D9F8FA; border: 1px solid rgba(5,92,92,.10);
+      border-radius: 14px; padding: 13px 15px; margin-left: 31px;
+      animation: cmIn .38s cubic-bezier(.22,1,.36,1) both;
+    }
+    .cw__quiz-tag { font-size:.62rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:#FF2900; margin-bottom:7px; }
+    .cw__quiz-q { font-family:'Fraunces',Georgia,serif; font-size:.86rem; font-weight:600; color:#282729; margin-bottom:11px; line-height:1.4; }
+    .cw__quiz-opt {
+      padding:9px 12px; border-radius:9px; cursor:pointer;
+      border:1.5px solid rgba(5,92,92,.15); background:white;
+      margin-bottom:6px; font-size:.80rem; color:#282729; transition:border-color .2s, background .2s;
+    }
+    .cw__quiz-opt:hover { border-color:#055C5C; }
+    .cw__quiz-opt.correct { background:rgba(5,92,92,.10); border-color:#055C5C; font-weight:600; }
+    .cw__quiz-opt.wrong   { background:rgba(255,41,0,.07); border-color:#FF2900; }
+    .cw__typing { display:flex; gap:7px; align-items:flex-end; animation: cmIn .3s ease both; }
+    .cw__typing-dots { background:#055C5C; padding:10px 14px; border-radius:4px 16px 16px 16px; display:flex; gap:4px; align-items:center; }
+    .cw__dot { width:5px; height:5px; border-radius:50%; background:rgba(242,237,227,.55); animation:dotBounce 1.3s ease-in-out infinite; }
+    .cw__dot:nth-child(2){animation-delay:.18s} .cw__dot:nth-child(3){animation-delay:.36s}
+    @keyframes dotBounce { 0%,60%,100%{transform:translateY(0);opacity:.55} 30%{transform:translateY(-5px);opacity:1} }
+    .cw__replies {
+      padding: 8px 14px 14px; display:flex; flex-wrap:wrap; gap:6px;
+      border-top:1px solid rgba(5,92,92,.08); background:#EBF9FA;
+      min-height: 50px; flex-shrink: 0;
+    }
+    .cw__reply {
+      padding:7px 14px; border-radius:9999px;
+      border:1.5px solid #055C5C; background:transparent;
+      color:#055C5C; font-size:.75rem; font-weight:500; cursor:pointer;
+      transition:background .2s, color .2s, transform .2s; white-space:nowrap;
+    }
+    .cw__reply:hover { background:#055C5C; color:#fff; transform:translateY(-1px); }
+    .cw__ctas { display:flex; flex-direction:column; gap:8px; margin-left:31px; animation:cmIn .38s cubic-bezier(.22,1,.36,1) both; }
+    .cw__cta {
+      display:block; padding:11px 18px; border-radius:11px; border:none; cursor:pointer;
+      font-family:'Fraunces',Georgia,serif; font-weight:700; font-size:.82rem; text-align:center;
+      text-decoration:none; transition:transform .2s, box-shadow .2s;
+    }
+    .cw__cta:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,.14); }
+    .cw__cta--primary { background:#055C5C; color:#FFFFFF; }
+    .cw__cta--ghost   { background:#D9F8FA; color:#282729; border:1.5px solid rgba(5,92,92,.20); }
+    @media (max-width:480px) {
+      .cw { bottom:16px; right:16px; }
+      .cw__panel { width:calc(100vw - 32px); right:0; }
+    }
+  </style>
+
+  <div class="cw" id="cw" role="complementary" aria-label="Ask Ashii chat">
+    <div class="cw__panel" id="cwPanel" role="dialog" aria-label="Ask Ashii" aria-hidden="true">
+      <div class="cw__head">
+        <div class="cw__head-info">
+          <div class="cw__avatar">
+            <svg viewBox="0 0 200 212" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M119.155 87.7812C132.041 89.9258 144.098 93.1945 156.436 97.4259C170.006 101.914 183.79 105.733 197.533 109.666C202.038 126.094 195.779 144.329 188.112 159.032C172.37 185.044 150.531 200.721 121.164 209.144C91.5409 216.192 63.4737 207.588 36.0039 196.958C34.7 196.453 33.3955 195.95 32.0516 195.43C22.942 191.738 22.942 191.738 20.6802 187.259C22.1414 187.087 23.6021 186.915 25.1077 186.738C54.5609 182.663 78.6736 171.025 97.794 148.144C110.797 129.653 115.675 109.627 119.155 87.7812Z" fill="#ffffff"/>
+              <path d="M136.012 6.36313C138.527 7.04506 138.527 7.04506 141.092 7.74102C153.489 11.1274 164.483 16.2092 175.782 22.3044C175.782 22.9615 175.782 23.6191 175.782 24.2967C173.906 24.5894 172.029 24.8825 170.096 25.1838C140.943 30.2877 115.776 40.9237 98.0913 66.0015C86.7394 84.7066 81.8259 102.501 78.3461 123.927C62.0925 121.075 46.4255 116.686 30.6228 111.972C28.1848 111.263 25.7472 110.554 23.2356 109.823C20.9159 109.135 18.5962 108.447 16.2062 107.737C14.1044 107.116 12.0026 106.494 9.83696 105.854C4.77212 104.001 4.77212 104.001 0.795497 100.016C-2.37131 81.4941 4.30342 62.5649 13.9693 46.9627C31.6024 22.6224 52.7537 7.78746 82.1832 1.31971C101.297 -1.60452 117.766 0.441246 136.012 6.36313Z" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div>
+            <div class="cw__head-name">Ask Ashii</div>
+            <div class="cw__head-sub">Your financial clarity assistant</div>
+          </div>
+        </div>
+        <button class="cw__close" id="cwClose" aria-label="Close">✕</button>
+      </div>
+      <div class="cw__status">Online &middot; Waitlist mode</div>
+      <div class="cw__msgs" id="cwMsgs" aria-live="polite"></div>
+      <div class="cw__replies" id="cwReplies"></div>
+    </div>
+
+    <div class="cw__label" id="cwLabel">Ask Ashii</div>
+
+    <button class="cw__btn" id="cwBtn" aria-label="Chat with Ask Ashii" aria-expanded="false">
+      <svg width="28" height="28" viewBox="0 0 200 212" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M119.155 87.7812C132.041 89.9258 144.098 93.1945 156.436 97.4259C170.006 101.914 183.79 105.733 197.533 109.666C202.038 126.094 195.779 144.329 188.112 159.032C172.37 185.044 150.531 200.721 121.164 209.144C91.5409 216.192 63.4737 207.588 36.0039 196.958C34.7 196.453 33.3955 195.95 32.0516 195.43C22.942 191.738 22.942 191.738 20.6802 187.259C22.1414 187.087 23.6021 186.915 25.1077 186.738C54.5609 182.663 78.6736 171.025 97.794 148.144C110.797 129.653 115.675 109.627 119.155 87.7812Z" fill="#ffffff"/>
+        <path d="M136.012 6.36313C138.527 7.04506 138.527 7.04506 141.092 7.74102C153.489 11.1274 164.483 16.2092 175.782 22.3044C175.782 22.9615 175.782 23.6191 175.782 24.2967C173.906 24.5894 172.029 24.8825 170.096 25.1838C140.943 30.2877 115.776 40.9237 98.0913 66.0015C86.7394 84.7066 81.8259 102.501 78.3461 123.927C62.0925 121.075 46.4255 116.686 30.6228 111.972C28.1848 111.263 25.7472 110.554 23.2356 109.823C20.9159 109.135 18.5962 108.447 16.2062 107.737C14.1044 107.116 12.0026 106.494 9.83696 105.854C4.77212 104.001 4.77212 104.001 0.795497 100.016C-2.37131 81.4941 4.30342 62.5649 13.9693 46.9627C31.6024 22.6224 52.7537 7.78746 82.1832 1.31971C101.297 -1.60452 117.766 0.441246 136.012 6.36313Z" fill="#ffffff"/>
+      </svg>
+      <span class="cw__badge" id="cwBadge">1</span>
+    </button>
+  </div>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+  (function AshiiChat() {
+    const panel    = document.getElementById('cwPanel');
+    const btn      = document.getElementById('cwBtn');
+    const close    = document.getElementById('cwClose');
+    const msgs     = document.getElementById('cwMsgs');
+    const replyBar = document.getElementById('cwReplies');
+    const badge    = document.getElementById('cwBadge');
+    const label    = document.getElementById('cwLabel');
+    let isOpen = false, started = false;
+
+    const AV = `<div class="cm__av"><svg viewBox="0 0 36 38" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21.2233 15.6348C23.5186 16.0167 25.666 16.5989 27.8637 17.3526C30.2807 18.152 32.7357 18.8323 35.1836 19.5328C35.986 22.4588 34.8712 25.7068 33.5057 28.3255C30.7018 32.9587 26.8118 35.7509 21.5813 37.2512C16.3049 38.5065 11.3057 36.974 6.41297 35.0806C6.18072 34.9908 5.94838 34.9011 5.70901 34.8085C4.08646 34.1509 4.08646 34.1509 3.68359 33.3532C3.94386 33.3225 4.20403 33.2919 4.47219 33.2604C9.71824 32.5346 14.0131 30.4617 17.4187 26.3862C19.7347 23.0927 20.6036 19.5258 21.2233 15.6348Z" fill="#9EF5F5"/><path d="M24.2258 1.13337C24.6736 1.25483 24.6736 1.25483 25.1306 1.37879C27.3386 1.98195 29.2968 2.88709 31.3093 3.97273C31.3093 4.08977 31.3093 4.2069 31.3093 4.32759C30.9751 4.37972 30.6409 4.43193 30.2965 4.4856C25.104 5.39467 20.6214 7.28909 17.4715 11.7558C15.4495 15.0875 14.5744 18.2569 13.9546 22.0732C11.0596 21.5652 8.26905 20.7835 5.45437 19.9438C5.02011 19.8175 4.58595 19.6912 4.1386 19.5611C3.72543 19.4385 3.31225 19.3159 2.88656 19.1895C2.5122 19.0788 2.13783 18.9681 1.7521 18.8541C0.849983 18.5241 0.849983 18.5241 0.141689 17.8142C-0.422364 14.5153 0.7665 11.1437 2.48813 8.36473C5.62884 4.02937 9.3962 1.38706 14.638 0.235059C18.0424 -0.285788 20.9759 0.0785922 24.2258 1.13337Z" fill="#9EF5F5"/></svg></div>`;
+
+    function openChat() {
+      isOpen = true; panel.classList.add('open');
+      panel.setAttribute('aria-hidden','false'); btn.setAttribute('aria-expanded','true');
+      badge.style.display = 'none'; label.classList.add('hidden');
+      if (!started) { started = true; setTimeout(() => runNode('welcome'), 500); }
+    }
+    function closeChat() {
+      isOpen = false; panel.classList.remove('open');
+      panel.setAttribute('aria-hidden','true'); btn.setAttribute('aria-expanded','false');
+      label.classList.remove('hidden');
+    }
+    btn.addEventListener('click', () => isOpen ? closeChat() : openChat());
+    close.addEventListener('click', closeChat);
+
+    const FLOW = {
+      welcome: {
+        bot: ["Hi! I help people in the UAE make smarter financial decisions. 👋",
+              "Before we launch, I'd love to understand what financial decisions are hardest for you."],
+        options: [
+          {label:"Choosing the right credit card", next:"cc_1"},
+          {label:"Sending money abroad",           next:"remit_1"},
+          {label:"Managing loans",                 next:"loan_1"},
+          {label:"Saving money",                   next:"save_1"},
+          {label:"Understanding financial products",next:"quiz_1"},
+          {label:"Improving credit score",          next:"credit_1"}
+        ]
+      },
+      cc_1: {
+        bot: ["Credit cards can be confusing. Many offers look attractive but hide important details.",
+              "What matters most to you when choosing a credit card?"],
+        options: [
+          {label:"Cashback rewards",   next:"cc_2"},
+          {label:"Travel benefits",    next:"cc_2"},
+          {label:"No annual fee",      next:"cc_2"},
+          {label:"Low interest rates", next:"cc_2"}
+        ]
+      },
+      cc_2: {
+        bot: ["Good to know! What's the most confusing part about credit cards?"],
+        options: [
+          {label:"Hidden fees",              next:"cc_edu"},
+          {label:"Interest rates",           next:"cc_edu"},
+          {label:"Rewards structure",        next:"cc_edu"},
+          {label:"Eligibility requirements", next:"cc_edu"}
+        ]
+      },
+      cc_edu: {
+        bot: [{type:"info", heading:"Credit Card Insight",
+               text:"Many UAE credit cards advertise low annual fees but charge high foreign transaction fees.",
+               list:["Annual fee","Interest rate (APR)","Cashback limits","Foreign transaction fees"]},
+              "Ashii will help you compare all of these clearly — without the jargon."],
+        auto: "poll_1"
+      },
+      remit_1: {
+        bot: ["Sending money home is one of the most frequent financial needs in the UAE.",
+              "How often do you typically send money abroad?"],
+        options: [
+          {label:"Weekly",      next:"remit_2"},
+          {label:"Monthly",     next:"remit_2"},
+          {label:"Occasionally",next:"remit_2"},
+          {label:"Rarely",      next:"remit_2"}
+        ]
+      },
+      remit_2: {
+        bot: ["What's your biggest concern when sending money abroad?"],
+        options: [
+          {label:"High fees",           next:"remit_edu"},
+          {label:"Poor exchange rates", next:"remit_edu"},
+          {label:"Slow transfer speed", next:"remit_edu"},
+          {label:"Safety & reliability",next:"remit_edu"}
+        ]
+      },
+      remit_edu: {
+        bot: [{type:"info", heading:"Remittance Insight",
+               text:"Most UAE banks charge hidden fees on top of poor exchange rates. The real cost can be 3–5× the advertised fee.",
+               list:["Transfer fee","Exchange rate margin","Correspondent bank charges","Transfer speed"]},
+              "Ashii will find you the cheapest, fastest way to send money home."],
+        auto: "poll_1"
+      },
+      loan_1: {
+        bot: ["Loans are one of the biggest financial commitments you can make.",
+              "What type of loan are you thinking about?"],
+        options: [
+          {label:"Personal loan", next:"loan_2"},
+          {label:"Car loan",      next:"loan_2"},
+          {label:"Home loan",     next:"loan_2"},
+          {label:"Business loan", next:"loan_2"}
+        ]
+      },
+      loan_2: {
+        bot: ["What's your biggest concern about taking a loan?"],
+        options: [
+          {label:"Interest rates",       next:"loan_edu"},
+          {label:"Hidden charges",       next:"loan_edu"},
+          {label:"Eligibility criteria", next:"loan_edu"},
+          {label:"Repayment terms",      next:"loan_edu"}
+        ]
+      },
+      loan_edu: {
+        bot: [{type:"info", heading:"Loan Insight",
+               text:"UAE loan rates vary widely between banks. Comparing APR — not just the monthly payment — shows you the true cost.",
+               list:["Annual Percentage Rate (APR)","Processing fees","Early settlement charges","Salary transfer requirements"]},
+              "Ashii will make it easy to compare loans by total cost, not just instalments."],
+        auto: "poll_1"
+      },
+      save_1: {
+        bot: ["Saving consistently is tough, especially with the cost of living in the UAE.",
+              "How do you currently save money?"],
+        options: [
+          {label:"Fixed amount each month",   next:"save_2"},
+          {label:"Whatever's left over",       next:"save_2"},
+          {label:"I'm trying to start saving", next:"save_2"},
+          {label:"I find it hard to save",     next:"save_2"}
+        ]
+      },
+      save_2: {
+        bot: ["What's your biggest challenge when it comes to saving?"],
+        options: [
+          {label:"Cost of living is high",   next:"save_edu"},
+          {label:"No clear savings goal",    next:"save_edu"},
+          {label:"Don't know where to save", next:"save_edu"},
+          {label:"Unexpected expenses",      next:"save_edu"}
+        ]
+      },
+      save_edu: {
+        bot: [{type:"info", heading:"Savings Insight",
+               text:"A simple rule: pay yourself first. Set aside savings before spending — even a small amount builds a lasting habit.",
+               list:["Set a clear savings goal","Use a dedicated savings account","Automate transfers on payday","Track your spending monthly"]},
+              "Ashii will help you build a personalised savings plan for life in the UAE."],
+        auto: "poll_1"
+      },
+      quiz_1: {
+        bot: ["Let's test your financial knowledge with a quick question! 🧠"],
+        quiz: {
+          question: "If a credit card charges 3.5% monthly interest, what is the approximate yearly interest rate?",
+          options: [
+            {label:"12%",  correct:false},
+            {label:"24%",  correct:false},
+            {label:"42%",  correct:true}
+          ],
+          explanation: "3.5% × 12 months = 42% per year. This is why carrying a credit card balance is so expensive!"
+        },
+        auto: "poll_1"
+      },
+      credit_1: {
+        bot: ["Your credit score affects loans, credit cards, and even rental agreements in the UAE.",
+              "Do you know your current credit score?"],
+        options: [
+          {label:"Yes, I check it regularly",   next:"credit_2"},
+          {label:"I've checked once or twice",  next:"credit_2"},
+          {label:"No, I don't know how",        next:"credit_2"},
+          {label:"I didn't know this mattered", next:"credit_2"}
+        ]
+      },
+      credit_2: {
+        bot: ["What would you most like to improve about your credit?"],
+        options: [
+          {label:"Understand my score better",   next:"credit_edu"},
+          {label:"Improve a low score",          next:"credit_edu"},
+          {label:"Build credit history",         next:"credit_edu"},
+          {label:"Check impact before applying", next:"credit_edu"}
+        ]
+      },
+      credit_edu: {
+        bot: [{type:"info", heading:"Credit Score Insight",
+               text:"In the UAE, your Al Etihad Credit Bureau (AECB) score ranges from 300 to 900. Above 700 is considered good.",
+               list:["Pay bills on time","Keep credit utilisation below 30%","Avoid too many applications at once","Maintain long-standing accounts"]},
+              "Ashii will help you understand and improve your credit score, step by step."],
+        auto: "poll_1"
+      },
+      poll_1: {
+        bot: ["Quick question — this helps us build a better product for you 👇"],
+        poll: {
+          question: "What financial product confuses you most?",
+          options: [
+            {label:"Credit cards",    pct:34},
+            {label:"Personal loans",  pct:28},
+            {label:"Remittances",     pct:22},
+            {label:"Savings options", pct:16}
+          ]
+        },
+        auto: "goals"
+      },
+      goals: {
+        bot: ["One more thing — what's your biggest financial goal this year?"],
+        options: [
+          {label:"Save more money",              next:"features"},
+          {label:"Reduce debt",                  next:"features"},
+          {label:"Send money cheaper",           next:"features"},
+          {label:"Improve credit score",         next:"features"},
+          {label:"Understand my finances better",next:"features"}
+        ]
+      },
+      features: {
+        bot: ["We're building tools to help you. Which feature would you want first?"],
+        options: [
+          {label:"AI Financial Advisor",         next:"waitlist"},
+          {label:"Credit card comparison",       next:"waitlist"},
+          {label:"Remittance comparison",        next:"waitlist"},
+          {label:"Financial insights dashboard", next:"waitlist"}
+        ]
+      },
+      waitlist: {
+        bot: ["Thanks for sharing your insights! 🙌",
+              "We're building Ashii around exactly these challenges — to give people in the UAE clear, unbiased financial guidance.",
+              "Join the waitlist and be the first to experience it."],
+        cta: true
+      }
+    };
+
+    function runNode(key) {
+      const node = FLOW[key]; if (!node) return;
+      const messages = node.bot || []; let delay = 0;
+      addTyping();
+      messages.forEach((msg, i) => {
+        delay += i === 0 ? 500 : 750;
+        setTimeout(() => {
+          removeTyping();
+          if (typeof msg === 'string') addBotMsg(msg);
+          else if (msg.type === 'info') addInfoCard(msg);
+          if (i < messages.length - 1) setTimeout(addTyping, 180);
+          scroll();
+        }, delay);
+        delay += 180;
+      });
+      const after = delay + 500;
+      setTimeout(() => {
+        removeTyping();
+        if (node.quiz)         addQuizCard(node.quiz, () => setTimeout(() => runNode(node.auto||'poll_1'), 1200));
+        else if (node.poll)    addPollCard(node.poll, () => setTimeout(() => runNode(node.auto||'goals'), 1800));
+        else if (node.cta)     addCTARow();
+        else if (node.options) showOptions(node.options);
+        else if (node.auto)    setTimeout(() => runNode(node.auto), 600);
+        scroll();
+      }, after);
+    }
+
+    function addBotMsg(text) {
+      const d = document.createElement('div'); d.className = 'cm';
+      d.innerHTML = `${AV}<div class="cm__bub">${text.replace(/\n/g,'<br>')}</div>`;
+      msgs.appendChild(d);
+    }
+    function addInfoCard(data) {
+      const d = document.createElement('div'); d.className = 'cw__info';
+      const li = (data.list||[]).map(i=>`<li>${i}</li>`).join('');
+      d.innerHTML = `<strong>${data.heading}</strong>${data.text}${li?`<ul>${li}</ul>`:''}`;
+      msgs.appendChild(d);
+    }
+    function addPollCard(data, onVote) {
+      const d = document.createElement('div'); d.className = 'cw__poll';
+      d.innerHTML = `<div class="cw__poll-title">${data.question}</div>` +
+        data.options.map((o,i) =>
+          `<div class="cw__poll-opt" data-i="${i}"><div class="cw__poll-bar"></div><span class="cw__poll-lbl">${o.label}</span><span class="cw__poll-pct">${o.pct}%</span></div>`
+        ).join('');
+      msgs.appendChild(d);
+      d.querySelectorAll('.cw__poll-opt').forEach(opt => {
+        opt.addEventListener('click', function() {
+          const idx = +this.dataset.i;
+          d.querySelectorAll('.cw__poll-opt').forEach((o, i) => {
+            o.style.pointerEvents = 'none';
+            o.querySelector('.cw__poll-bar').style.width = data.options[i].pct + '%';
+            o.querySelector('.cw__poll-pct').style.display = 'inline';
+            if (i === idx) o.style.borderColor = '#055C5C';
+          });
+          if (onVote) setTimeout(onVote, 1800);
+        }, {once:true});
+      });
+      scroll();
+    }
+    function addQuizCard(data, onAnswer) {
+      const d = document.createElement('div'); d.className = 'cw__quiz';
+      d.innerHTML = `<div class="cw__quiz-tag">Quick Quiz</div><div class="cw__quiz-q">${data.question}</div>` +
+        data.options.map(o => `<div class="cw__quiz-opt" data-correct="${o.correct}">${o.label}</div>`).join('');
+      msgs.appendChild(d);
+      d.querySelectorAll('.cw__quiz-opt').forEach(opt => {
+        opt.addEventListener('click', function() {
+          d.querySelectorAll('.cw__quiz-opt').forEach(o => {
+            o.style.pointerEvents = 'none';
+            o.classList.add(o.dataset.correct === 'true' ? 'correct' : 'wrong');
+          });
+          setTimeout(() => {
+            const exp = document.createElement('div'); exp.className = 'cw__info';
+            exp.innerHTML = `<strong>Explanation</strong>${data.explanation}`;
+            msgs.appendChild(exp); scroll();
+            if (onAnswer) setTimeout(onAnswer, 600);
+          }, 600);
+        }, {once:true});
+      });
+      scroll();
+    }
+    function addCTARow() {
+      const d = document.createElement('div'); d.className = 'cw__ctas';
+      d.innerHTML = `<a href="#early-access" class="cw__cta cw__cta--primary">Join the community</a>
+        <a href="#early-access" class="cw__cta cw__cta--ghost">Get early access</a>`;
+      msgs.appendChild(d);
+      d.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setTimeout(closeChat, 300)));
+      scroll();
+    }
+    function addTyping() {
+      if (document.getElementById('cwTyping')) return;
+      const d = document.createElement('div'); d.className = 'cw__typing'; d.id = 'cwTyping';
+      d.innerHTML = `${AV}<div class="cw__typing-dots"><div class="cw__dot"></div><div class="cw__dot"></div><div class="cw__dot"></div></div>`;
+      msgs.appendChild(d); scroll();
+    }
+    function removeTyping() { const t = document.getElementById('cwTyping'); if (t) t.remove(); }
+    function showOptions(options) {
+      replyBar.innerHTML = '';
+      options.forEach(opt => {
+        const b = document.createElement('button'); b.className = 'cw__reply'; b.textContent = opt.label;
+        b.addEventListener('click', () => {
+          const d = document.createElement('div'); d.className = 'cm cm--user';
+          d.innerHTML = `<div class="cm__bub">${opt.label}</div>`;
+          msgs.appendChild(d); replyBar.innerHTML = ''; scroll();
+          setTimeout(() => runNode(opt.next), 400);
+        }, {once:true});
+        replyBar.appendChild(b);
+      });
+    }
+    function scroll() { setTimeout(() => { msgs.scrollTop = msgs.scrollHeight; }, 60); }
+  })();
+  });
+  </script>
+
+</body>
+</html>

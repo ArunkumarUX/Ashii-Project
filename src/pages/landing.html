@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nohemi:wght@400;600&family=Source+Sans+3:wght@400;600&family=Roboto:wght@400;600&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../src/styles/tokens/primitive-colors.css" />
 
   <style>
     /* ─────────────────────────────────────────────
@@ -177,8 +178,10 @@
     ───────────────────────────────────────────── */
     .nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-      background: transparent;
-      border-bottom: none;
+      background: rgba(217, 248, 250, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(5,92,92,0.08);
       padding: 0;
       min-height: 72px;
       display: flex; align-items: center;
@@ -191,7 +194,7 @@
     .nav__logo {
       font-family: var(--f-display);
       font-size: 1.35rem; font-weight: 600;
-      letter-spacing: -.04em; color: var(--c-surface);
+      letter-spacing: -.04em; color: #055C5C;
     }
 
     /* Logo — brand teal on transparent nav */
@@ -203,7 +206,7 @@
     .nav__links a {
       font-family: var(--f-ui);
       font-size: .875rem; font-weight: 500;
-      color: #1a1a1a; transition: color .2s;
+      color: #282729; transition: color .2s;
     }
     .nav__links a:hover { color: var(--c-brand-700); }
     .nav__actions { display: flex; gap: var(--s2); }
@@ -392,11 +395,22 @@
     .hero {
       height: 100dvh;
       min-height: 700px;
-      background: #F2EDE6;
+      background: #D9F8FA;
       display: flex;
       flex-direction: column;
       position: relative;
       overflow: hidden;
+    }
+
+    /* Subtle brand dot pattern overlay */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(5,92,92,0.10) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+      z-index: 1;
     }
 
     /* Inner layout */
@@ -431,7 +445,7 @@
     .hero__avatar {
       width: 32px; height: 32px;
       border-radius: 50%;
-      border: 2px solid #F2EDE6;
+      border: 2px solid #D9F8FA;
       margin-left: -8px;
       font-size: 0.65rem;
       font-weight: 700;
@@ -455,7 +469,7 @@
       font-family: 'Roboto', sans-serif;
       font-size: 0.78rem;
       font-weight: 600;
-      color: #1A1A1A;
+      color: #282729;
     }
     .hero__stars { color: #E8A838; font-size: 0.72rem; letter-spacing: 1px; }
 
@@ -490,7 +504,7 @@
       font-weight: 700;
       line-height: 1.0;
       letter-spacing: -0.035em;
-      color: #1A1A1A;
+      color: #282729;
       display: block;
       margin-bottom: 4px;
     }
@@ -559,11 +573,11 @@
       overflow: hidden;
     }
 
-    /* Base layer — warm teal tint */
+    /* Base layer — brand-100 light teal */
     .hero__panel {
       position: absolute;
       inset: 0;
-      background: #E8F5F5;
+      background: #9EF5F5;
     }
 
     /* Large organic circle — main focal shape */
@@ -596,7 +610,7 @@
     .hb-coral  { background: #FF2900; }
     .hb-mint   { background: #9EF5F5; }
     .hb-teal   { background: #055C5C; }
-    .hb-cream  { background: #F2EDE6; }
+    .hb-cream  { background: #D9F8FA; }
     .hb-dark   { background: #0D2C2E; }
 
     /* Comparison card floating over the art */
@@ -1118,7 +1132,7 @@
     }
     .sb-b .sb__deco {
       width: 110px; height: 110px; top: -20px; right: -20px;
-      background: #F2EDE3; opacity: .20;
+      background: rgba(158,245,245,0.3); opacity: 1;
       border-radius: 44% 56% 38% 62% / 58% 42% 58% 42%;
     }
     .sb-c .sb__deco {
@@ -1689,7 +1703,7 @@
     .cw__avatar svg { width: 100%; height: auto; display: block; }
     .cw__head-name {
       font-family: var(--f-display); font-weight: 700; font-size: .92rem;
-      color: #F2EDE3; letter-spacing: -.015em;
+      color: #FFFFFF; letter-spacing: -.015em;
     }
     .cw__head-sub { font-size: .68rem; color: rgba(255,255,255,.55); margin-top: 1px; }
     .cw__close {
@@ -1698,7 +1712,7 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 1rem; line-height: 1; transition: background .2s, color .2s;
     }
-    .cw__close:hover { background: rgba(255,255,255,.15); color: #F2EDE3; }
+    .cw__close:hover { background: rgba(255,255,255,.15); color: #FFFFFF; }
 
     /* Status bar */
     .cw__status {
@@ -1736,7 +1750,7 @@
     }
     .cm__av svg { width: 100%; height: auto; display: block; }
     .cm__bub {
-      background: #055C5C; color: #F2EDE3; padding: 10px 14px;
+      background: #055C5C; color: #9EF5F5; padding: 10px 14px;
       border-radius: 4px 16px 16px 16px;
       font-size: .815rem; line-height: 1.55; max-width: 83%;
     }
